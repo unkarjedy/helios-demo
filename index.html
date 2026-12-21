@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#050405" />
+    <title>Helios · Sun3dDemo</title>
+    <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
+    <script type="module" crossorigin src="./assets/index-DGCAe-v9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BtfbXE_m.css">
+  </head>
+  <body>
+    <canvas
+      aria-label="Interactive 3D Sun. Drag to orbit, scroll or pinch to zoom, double-click to focus."
+    ></canvas>
+    <div id="status" role="status">
+      <label for="startup">Loading Helios…</label>
+      <progress id="startup" max="4"></progress>
+    </div>
+    <main hidden>
+      <header>
+        <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%20stroke='%23ffb65b'%20stroke-linecap='round'%20stroke-width='1.8'%3e%3ccircle%20cx='20'%20cy='20'%20r='10'/%3e%3ccircle%20cx='20'%20cy='20'%20r='15.5'%20stroke-dasharray='0.55%204.32'%20stroke-width='2.6'/%3e%3cpath%20d='M20%201v5m0%2028v5M1%2020h5m28%200h5'/%3e%3cpath%20d='M14%2020a6%206%200%200%201%206-6'%20stroke-width='1.5'/%3e%3c/svg%3e" alt="" />HELIOS<span>Solar observatory</span></div>
+        <div class="actions">
+          <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing">
+            <i></i><span id="fps">–</span> FPS
+          </button>
+          <button
+            id="adjust"
+            aria-controls="settings"
+            aria-expanded="false"
+            title="Adjust appearance"
+          ></button>
+          <button id="guide" aria-controls="help" aria-expanded="false" title="Controls (?)"></button>
+          <button id="full" title="Full screen (F)"></button>
+        </div>
+      </header>
+      <aside id="settings" hidden>
+        <h2>Appearance</h2>
+        <div id="sliders"></div>
+        <details id="presets">
+          <summary>Saved looks</summary>
+          <div class="row">
+            <input
+              type="text"
+              id="name"
+              placeholder="Preset name"
+              aria-label="Preset name"
+              maxlength="32"
+            /><button id="save">Save</button>
+          </div>
+          <div class="row">
+            <select id="saved" aria-label="Saved looks"></select
+            ><button id="load">Apply</button>
+          </div>
+          <div class="row"><button id="export">Export</button><button id="import">Import</button></div>
+          <input type="file" hidden id="file" accept=".json" />
+          <small role="status" id="notice"></small>
+        </details>
+        <button id="defaults">Restore defaults</button>
+      </aside>
+      <aside id="help" hidden>
+        <h2>Explore the Sun</h2>
+        <dl>
+          <dt>Switch camera</dt>
+          <dd>Tab</dd>
+          <dt>Orbit / look</dt>
+          <dd>Drag</dd>
+          <dt>Zoom / fly</dt>
+          <dd>Scroll or pinch</dd>
+          <dt>Move in flight</dt>
+          <dd>W A S D</dd>
+          <dt>Descend / rise</dt>
+          <dd>Q / E</dd>
+          <dt>Strafe in flight</dt>
+          <dd>Right drag</dd>
+          <dt>Focus region</dt>
+          <dd>Double-click</dd>
+          <dt>Charge eruption</dt>
+          <dd>Shift + hold click</dd>
+          <dt>Cancel charge</dt>
+          <dd>Esc</dd>
+          <dt>Reset view</dt>
+          <dd>Home / R</dd>
+          <dt>Auto orbit</dt>
+          <dd>O</dd>
+          <dt>Pause activity</dt>
+          <dd>Space</dd>
+          <dt>Full screen</dt>
+          <dd>F</dd>
+          <dt>Hide controls</dt>
+          <dd>H</dd>
+          <dt>Toggle help</dt>
+          <dd>?</dd>
+        </dl>
+      </aside>
+      <aside id="stats" hidden>
+        <h2>Performance</h2>
+        <dl>
+          <dt>Renderer</dt>
+          <dd>WebGPU</dd>
+          <dt>Quality</dt>
+          <dd id="qualityLabel"></dd>
+          <dt>Resolution</dt>
+          <dd id="pixels"></dd>
+          <dt>Frame time</dt>
+          <dd id="average"></dd>
+          <dt>95th percentile</dt>
+          <dd id="p95"></dd>
+        </dl>
+      </aside>
+      <div id="charge" hidden><span></span><progress max="1" value="0"></progress></div>
+      <nav aria-label="Solar viewer">
+        <button id="mode" title="Switch camera (Tab)" aria-pressed="false">Orbit</button>
+        <b></b>
+        <button id="pause" title="Pause surface (Space)"></button>
+        <button id="orbit" title="Auto orbit (O)" aria-pressed="false"></button>
+        <b></b>
+        <button id="out" title="Zoom out (−)"></button>
+        <output id="level">1.0×</output>
+        <button id="in" title="Zoom in (+)"></button>
+        <b></b>
+        <button id="erupt" title="Trigger an eruption"></button
+        ><button id="home" title="Reset view (R)"></button>
+      </nav>
+    </main>
+  </body>
+</html>
