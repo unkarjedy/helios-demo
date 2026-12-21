@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-CwJqUglZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cp9gQbp-.css">
+    <script type="module" crossorigin src="./assets/index-DwJoUKJg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-SDtPpvH2.css">
   </head>
   <body>
     <canvas
-      aria-label="Interactive 3D Sun. Drag to orbit, scroll or pinch to zoom, double-click to focus."
+      aria-label="Interactive 3D Sun. Choose a camera mode in the controls below."
     ></canvas>
     <div id="status" role="status">
       <label for="startup">Loading Helios…</label>
@@ -24,9 +24,25 @@
           <circle r="16" />
           <circle r="3" />
         </g>
+        <circle class="learn-example" r="4" hidden />
+        <circle class="learn-example" r="4" hidden />
       </svg>
       <header>
         <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%20stroke='%23ffb65b'%20stroke-linecap='round'%20stroke-width='1.8'%3e%3ccircle%20cx='20'%20cy='20'%20r='10'/%3e%3ccircle%20cx='20'%20cy='20'%20r='15.5'%20stroke-dasharray='0.55%204.32'%20stroke-width='2.6'/%3e%3cpath%20d='M20%201v5m0%2028v5M1%2020h5m28%200h5'/%3e%3cpath%20d='M14%2020a6%206%200%200%201%206-6'%20stroke-width='1.5'/%3e%3c/svg%3e" alt="" />HELIOS<span>Solar observatory</span></div>
+        <div class="look-controls">
+          <div id="looks" class="segmented" role="group" aria-label="Solar look">
+            <button id="look-cinematic" type="button" aria-pressed="true" title="Original Helios look">Cinematic</button>
+            <button id="look-natural" type="button" aria-pressed="false" title="Finer arches and calmer surface structure">Natural</button>
+            <button id="look-quiet" type="button" aria-pressed="false" title="A quieter Sun with fewer large events">Quiet Sun</button>
+            <span id="look-custom" role="status" hidden>Custom</span>
+          </div>
+          <button id="defaults" type="button" title="Reset all settings" aria-label="Reset all settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9a7 7 0 1 1 0 6M5 4v5h5m0 3h5m-5 3h3" />
+            </svg>
+            <span>Reset all settings</span>
+          </button>
+        </div>
         <div class="actions">
           <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing">
             <i></i><span id="fps">–</span> FPS
@@ -64,14 +80,17 @@
           <input type="file" hidden id="file" accept=".json" />
           <small role="status" id="notice"></small>
         </details>
-        <button id="defaults">Restore defaults</button>
       </aside>
       <aside id="help" hidden>
         <h2>Explore the Sun</h2>
         <dl>
           <dt>Switch camera</dt>
           <dd>Tab</dd>
-          <dt>Orbit / look</dt>
+          <dt>Inspect surface</dt>
+          <dd>Hover to preview, click or tap to pin</dd>
+          <dt>Leave close-up</dt>
+          <dd>Esc, or move into space during a hover preview</dd>
+          <dt>Orbit / look / pan</dt>
           <dd>Drag</dd>
           <dt>Zoom / fly</dt>
           <dd>Scroll or pinch</dd>
@@ -81,6 +100,8 @@
           <dd>Q / E</dd>
           <dt>Strafe in flight</dt>
           <dd>Right drag</dd>
+          <dt>Orbit a point in flight or Inspect</dt>
+          <dd>⌘ / Alt + drag</dd>
           <dt>Focus region</dt>
           <dd>Double-click</dd>
           <dt>Charge eruption</dt>
@@ -89,10 +110,14 @@
           <dd>Esc</dd>
           <dt>Reset view</dt>
           <dd>Home / R</dd>
-          <dt>Auto orbit</dt>
+          <dt>Reset view and keep mode</dt>
+          <dd>Select active mode</dd>
+          <dt>Rotate Sun</dt>
           <dd>O</dd>
-          <dt>Pause activity</dt>
+          <dt>Pause time</dt>
           <dd>Space</dd>
+          <dt>Toggle filaments, glow, volume</dt>
+          <dd>1 / 2 / 3</dd>
           <dt>Full screen</dt>
           <dd>F</dd>
           <dt>Hide controls</dt>
@@ -105,13 +130,24 @@
       </aside>
       <aside id="learning" aria-labelledby="learn-title" hidden>
         <h2 id="learn-title">Learn about the Sun</h2>
+        <label class="learn-zoom">
+          Frame selected topic
+          <input id="learn-auto-zoom" type="checkbox" role="switch" checked />
+        </label>
         <ul id="learn-topics" aria-label="Solar concepts"></ul>
-        <p id="learn-preview" role="tooltip" hidden></p>
         <p id="learn-note" hidden></p>
         <article id="learn-info" aria-labelledby="learn-name" hidden>
           <h3 id="learn-name"></h3>
           <p id="learn-description"></p>
           <a id="learn-source" target="_blank" rel="noopener noreferrer"></a>
+          <figure id="learn-granulation" hidden>
+            <img src="./assets/granulation-vp9IzrXl.jpg" width="520" height="260" loading="lazy"
+              alt="Bright, irregular granules divided by a network of darker lanes on the Sun's surface" />
+            <figcaption>
+              Inouye Solar Telescope crop · NSO/AURA/NSF ·
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            </figcaption>
+          </figure>
         </article>
       </aside>
       <aside id="stats" hidden>
@@ -130,19 +166,25 @@
         </dl>
       </aside>
       <div id="charge" hidden><span></span><progress max="1" value="0"></progress></div>
-      <nav aria-label="Solar viewer">
-        <button id="mode" title="Switch camera (Tab)" aria-pressed="false">Orbit</button>
-        <b></b>
-        <button id="pause" title="Pause surface (Space)"></button>
-        <button id="orbit" title="Auto orbit (O)" aria-pressed="false"></button>
-        <b></b>
-        <button id="out" title="Zoom out (−)"></button>
-        <output id="level">1.0×</output>
-        <button id="in" title="Zoom in (+)"></button>
-        <b></b>
-        <button id="erupt" title="Trigger an eruption"></button
-        ><button id="home" title="Reset view (R)"></button>
-      </nav>
+      <div id="bottom-controls">
+        <nav id="viewer-controls" aria-label="Solar viewer">
+          <div id="camera-modes" class="segmented" role="group" aria-label="Camera mode">
+            <button id="camera-orbit" type="button" aria-pressed="true" title="Drag to orbit the Sun">Orbit</button>
+            <button id="camera-flight" type="button" aria-pressed="false" title="Fly with WASD and Q/E">Free flight</button>
+            <button id="camera-inspect" type="button" aria-pressed="false" title="Hover to preview a close-up. Click to pin it. Escape pulls back.">Inspect</button>
+          </div>
+          <div id="playback-controls" role="group" aria-label="Simulation and zoom">
+            <button id="pause" title="Pause time (Space)"></button>
+            <button id="rotate-sun" title="Rotate Sun (O)" aria-pressed="false"></button>
+            <b></b>
+            <button id="out" title="Zoom out (−)"></button>
+            <output id="level">1.0×</output>
+            <button id="in" title="Zoom in (+)"></button>
+            <b></b>
+            <button id="erupt" title="Trigger an eruption"></button>
+          </div>
+        </nav>
+      </div>
     </main>
   </body>
 </html>
