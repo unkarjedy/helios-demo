@@ -6,13 +6,30 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-DwJoUKJg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-SDtPpvH2.css">
+    <script type="module" crossorigin src="./assets/index-BMabR6K_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CMIvCMT3.css">
   </head>
+  <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
+
+  Copyright (c) 2026 Lucide Icons and Contributors
+
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  -->
   <body>
     <canvas
       aria-label="Interactive 3D Sun. Choose a camera mode in the controls below."
     ></canvas>
+    <div id="globe-pivot" aria-hidden="true" hidden></div>
     <div id="status" role="status">
       <label for="startup">Loading Helios…</label>
       <progress id="startup" max="4"></progress>
@@ -28,69 +45,184 @@
         <circle class="learn-example" r="4" hidden />
       </svg>
       <header>
-        <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%20stroke='%23ffb65b'%20stroke-linecap='round'%20stroke-width='1.8'%3e%3ccircle%20cx='20'%20cy='20'%20r='10'/%3e%3ccircle%20cx='20'%20cy='20'%20r='15.5'%20stroke-dasharray='0.55%204.32'%20stroke-width='2.6'/%3e%3cpath%20d='M20%201v5m0%2028v5M1%2020h5m28%200h5'/%3e%3cpath%20d='M14%2020a6%206%200%200%201%206-6'%20stroke-width='1.5'/%3e%3c/svg%3e" alt="" />HELIOS<span>Solar observatory</span></div>
-        <div class="look-controls">
-          <div id="looks" class="segmented" role="group" aria-label="Solar look">
-            <button id="look-cinematic" type="button" aria-pressed="true" title="Original Helios look">Cinematic</button>
-            <button id="look-natural" type="button" aria-pressed="false" title="Finer arches and calmer surface structure">Natural</button>
-            <button id="look-quiet" type="button" aria-pressed="false" title="A quieter Sun with fewer large events">Quiet Sun</button>
-            <span id="look-custom" role="status" hidden>Custom</span>
-          </div>
-          <button id="defaults" type="button" title="Reset all settings" aria-label="Reset all settings">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 9a7 7 0 1 1 0 6M5 4v5h5m0 3h5m-5 3h3" />
-            </svg>
-            <span>Reset all settings</span>
-          </button>
+        <div class="brand">
+          <details id="site-menu">
+            <summary aria-label="Helios menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </summary>
+            <div class="site-menu-links" role="navigation" aria-label="Helios pages">
+              <a href="./docs/references/atlas.html">Solar Atlas</a>
+            </div>
+          </details>
+          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%20stroke='%23ffb65b'%20stroke-linecap='round'%20stroke-width='1.8'%3e%3ccircle%20cx='20'%20cy='20'%20r='10'/%3e%3ccircle%20cx='20'%20cy='20'%20r='15.5'%20stroke-dasharray='0.55%204.32'%20stroke-width='2.6'/%3e%3cpath%20d='M20%201v5m0%2028v5M1%2020h5m28%200h5'/%3e%3cpath%20d='M14%2020a6%206%200%200%201%206-6'%20stroke-width='1.5'/%3e%3c/svg%3e" alt="" />HELIOS<span>Solar observatory</span>
         </div>
         <div class="actions">
-          <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing">
-            <i></i><span id="fps">–</span> FPS
-          </button>
-          <button
-            id="adjust"
-            aria-controls="settings"
-            aria-expanded="false"
-            title="Adjust appearance"
-          ></button>
-          <button id="guide" aria-controls="help" aria-expanded="false" title="Controls (?)"></button>
+          <div class="appearance-tools">
+            <div id="look-picker" class="picker">
+              <button id="looks" class="picker-toggle" type="button" aria-expanded="false" aria-controls="look-options" aria-labelledby="look-label look-current">
+                <span id="look-label" hidden>Look:</span>
+                <svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                </svg>
+                <span id="look-current">Cinematic</span>
+                <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+              </button>
+              <div id="look-options" class="picker-popup" inert>
+                <div class="picker-options" role="group" aria-label="Solar looks">
+                  <button id="look-cinematic" type="button" aria-pressed="true">Cinematic</button>
+                  <button id="look-natural" type="button" aria-pressed="false">Natural</button>
+                  <button id="look-quiet" type="button" aria-pressed="false">Quiet Sun</button>
+                  <div id="saved-looks" role="group" aria-label="Saved looks" hidden></div>
+                </div>
+              </div>
+            </div>
+            <button id="adjust" aria-controls="settings" aria-expanded="false" title="Appearance"></button>
+          </div>
           <button id="learn" aria-controls="learning" aria-expanded="false" title="Learn about the Sun (L)">Learn</button>
-          <button id="full" title="Full screen (F)"></button>
         </div>
       </header>
-      <aside id="settings" hidden>
-        <h2>Appearance</h2>
-        <div id="sliders"></div>
-        <details id="presets">
-          <summary>Saved looks</summary>
-          <div class="row">
-            <input
-              type="text"
-              id="name"
-              placeholder="Preset name"
-              aria-label="Preset name"
-              maxlength="32"
-            /><button id="save">Save</button>
+      <aside id="settings" class="scroll-panel" hidden>
+        <h2>Appearance
+          <span class="panel-actions">
+            <button id="save-look" type="button" aria-expanded="false" aria-controls="save-look-form" hidden>Save</button>
+            <button id="reset-appearance" type="button" title="Reset appearance settings" hidden></button>
+            <button id="import" type="button" aria-label="Import" title="Import">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" /></svg>
+            </button>
+            <button id="export" type="button" aria-label="Export" title="Export">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" /></svg>
+            </button>
+          </span>
+        </h2>
+        <div id="settings-content" class="scroll-panel-body" role="region" aria-label="Appearance settings">
+          <form id="save-look-form" aria-label="Save look" hidden>
+            <label for="name">Look name</label>
+            <input type="text" id="name" placeholder="Look name" maxlength="32" />
+            <div class="row"><button type="submit">Save</button><button id="cancel-save-look" type="button">Cancel</button></div>
+          </form>
+          <small role="status" id="save-look-notice"></small>
+          <div id="rendering-settings">
+            <div class="quality-row">
+              <span id="quality-label">Quality</span>
+              <div id="quality-picker" class="picker quality-picker">
+                <button id="quality" class="picker-toggle" type="button" aria-expanded="false"
+                  aria-controls="quality-options" aria-labelledby="quality-label quality-current">
+                  <span id="quality-current" data-quality-current></span>
+                  <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+                </button>
+                <div id="quality-options" class="picker-popup" inert>
+                  <div class="picker-options" role="group" aria-label="Quality presets"></div>
+                </div>
+              </div>
+              <button id="quality-overview-open" type="button" aria-haspopup="dialog"
+                aria-controls="quality-overview" aria-label="Quality overview" title="Quality overview">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+                  <path d="M3.5 10h17m-10 0v9.5m-7-4.75h17" />
+                </svg>
+              </button>
+            </div>
+            <div id="resolutionRow" class="setting-item setting-range" hidden>
+              <label for="scale">Render scale</label><output for="scale"></output>
+              <input type="range" id="scale">
+            </div>
           </div>
-          <div class="row">
-            <select id="saved" aria-label="Saved looks"></select
-            ><button id="load">Apply</button>
-          </div>
-          <div class="row"><button id="export">Export</button><button id="import">Import</button></div>
-          <input type="file" hidden id="file" accept=".json" />
           <small role="status" id="notice"></small>
-        </details>
+          <input type="file" hidden id="file" accept=".json" />
+          <section id="surface-relief" aria-labelledby="surface-relief-title">
+            <h3 id="surface-relief-title">Surface relief</h3>
+            <div class="relief-modes" role="group" aria-label="Surface relief method">
+              <button type="button" data-relief-mode="0" aria-pressed="true">Baseline</button>
+              <button type="button" data-relief-mode="1" aria-pressed="false">Bump</button>
+              <button type="button" data-relief-mode="2" aria-pressed="false">Displacement</button>
+            </div>
+            <p id="relief-description" aria-live="polite"></p>
+            <div class="relief-optimization" hidden>
+              <label for="relief-optimization">Displacement optimization</label>
+              <select id="relief-optimization" title="Compare the original ray search, early height bounds, and reuse of nearby granule centers.">
+                <option value="0">Reference</option>
+                <option value="1">Height bounds</option>
+                <option value="2">Bounds + center cache</option>
+              </select>
+            </div>
+            <button id="relief-closeup" type="button">Pause &amp; frame close-up</button>
+          </section>
+          <div id="sliders"></div>
+          <div id="layer-preview-controls" class="layer-actions" aria-label="Preview layer visibility" role="group">
+            <button type="button" id="layers-all-on" title="Preview all layers enabled">All on</button>
+            <button type="button" id="layers-all-off" title="Preview all layers disabled">All off</button>
+          </div>
+        </div>
       </aside>
+      <dialog id="quality-overview" aria-labelledby="quality-overview-title">
+        <div class="quality-overview-heading">
+          <h2 id="quality-overview-title">Render quality</h2>
+          <div id="overview-quality-picker" class="picker quality-picker">
+            <button id="overview-quality" class="picker-toggle" type="button" aria-expanded="false"
+              aria-controls="overview-quality-options" aria-labelledby="quality-overview-title overview-quality-current">
+              <span id="overview-quality-current" data-quality-current></span>
+              <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+            </button>
+            <div id="overview-quality-options" class="picker-popup" inert>
+              <div class="picker-options" role="group" aria-label="Quality presets"></div>
+            </div>
+          </div>
+          <form method="dialog">
+            <button type="submit" aria-label="Close quality overview" autofocus>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </form>
+        </div>
+        <div class="quality-overview-content">
+          <p>Quality sets the resolution of the scene and the amount of detail used to draw the corona, plasma, and fine strands. The Look picker controls the Sun’s appearance.</p>
+          <p class="quality-note quality-scroll-hint">Scroll the preset table sideways to see all columns.</p>
+          <div class="quality-table-scroll" role="region" aria-label="Preset comparison table" tabindex="0">
+            <table>
+              <caption>Preset comparison</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Quality</th>
+                  <th scope="col">Scene scale<small>Per axis</small></th>
+                  <th scope="col">Example resolution<small>Starting size</small></th>
+                  <th scope="col">Bloom and glare buffer<small>Per axis</small></th>
+                  <th scope="col">Corona<small>Samples per ray</small></th>
+                  <th scope="col">Plasma volume<small>Steps per cloud ray</small></th>
+                  <th scope="col">Secondary strands<small id="quality-density-label"></small></th>
+                  <th scope="col">Rain and ejecta<small>Brightness multiplier</small></th>
+                </tr>
+              </thead>
+              <tbody id="quality-preset-rows"></tbody>
+            </table>
+          </div>
+          <p class="quality-note" id="quality-example"></p>
+          <table class="quality-effects">
+            <caption>How other effects respond</caption>
+            <thead><tr><th scope="col">Aspect</th><th scope="col">Effect of changing quality</th></tr></thead>
+            <tbody>
+              <!-- Keep this qualitative guide aligned with the shader paths listed in quality-overview.ts. -->
+              <tr><th scope="row">Granulation</th><td>Finer pixels reveal granules at wider camera views. In deep close-ups, the same cell search runs at every quality. The main difference is sharpness.</td></tr>
+              <tr><th scope="row">Surface and sky</th><td>The same sunspots, currents, atmospheric jets, stars, dust, and nebulae are sampled on grids of different sizes. A lower resolution can soften fine details.</td></tr>
+              <tr><th scope="row">Arches and particles</th><td>Arch paths and particle trajectories use the same calculation. The renderer uses pixel size when choosing how wide to draw thin ribbons and particles.</td></tr>
+              <tr><th scope="row">Plasma glow and volume</th><td id="quality-plasma-buffer"></td></tr>
+              <tr><th scope="row">Exposure and motion</th><td>Exposure, warmth, solar activity, and animation speed follow their own Appearance controls.</td></tr>
+            </tbody>
+          </table>
+          <p>The strand cutoff sets which secondary strands fade or disappear as Strand density changes. The rain and ejecta multiplier affects how much light each particle emits.</p>
+          <h3>How quality adapts</h3>
+          <p id="quality-adaptation"></p>
+          <p id="quality-custom"></p>
+        </div>
+      </dialog>
       <aside id="help" hidden>
         <h2>Explore the Sun</h2>
         <dl>
           <dt>Switch camera</dt>
           <dd>Tab</dd>
-          <dt>Inspect surface</dt>
-          <dd>Hover to preview, click or tap to pin</dd>
-          <dt>Leave close-up</dt>
-          <dd>Esc, or move into space during a hover preview</dd>
-          <dt>Orbit / look / pan</dt>
+          <dt>Grab the surface / aim in flight</dt>
           <dd>Drag</dd>
           <dt>Zoom / fly</dt>
           <dd>Scroll or pinch</dd>
@@ -98,10 +230,12 @@
           <dd>W A S D</dd>
           <dt>Descend / rise</dt>
           <dd>Q / E</dd>
-          <dt>Strafe in flight</dt>
+          <dt>Strafe in Globe or Free flight</dt>
           <dd>Right drag</dd>
-          <dt>Orbit a point in flight or Inspect</dt>
+          <dt>Orbit a point in flight</dt>
           <dd>⌘ / Alt + drag</dd>
+          <dt>Tilt and turn in Globe</dt>
+          <dd>Option (Alt) or ⌘ + drag, or middle drag</dd>
           <dt>Focus region</dt>
           <dd>Double-click</dd>
           <dt>Charge eruption</dt>
@@ -109,7 +243,7 @@
           <dt>Cancel charge</dt>
           <dd>Esc</dd>
           <dt>Reset view</dt>
-          <dd>Home / R</dd>
+          <dd>Home / R, or double-click Navigation</dd>
           <dt>Reset view and keep mode</dt>
           <dd>Select active mode</dd>
           <dt>Rotate Sun</dt>
@@ -128,27 +262,38 @@
           <dd>?</dd>
         </dl>
       </aside>
-      <aside id="learning" aria-labelledby="learn-title" hidden>
-        <h2 id="learn-title">Learn about the Sun</h2>
-        <label class="learn-zoom">
-          Frame selected topic
-          <input id="learn-auto-zoom" type="checkbox" role="switch" checked />
-        </label>
-        <ul id="learn-topics" aria-label="Solar concepts"></ul>
-        <p id="learn-note" hidden></p>
-        <article id="learn-info" aria-labelledby="learn-name" hidden>
-          <h3 id="learn-name"></h3>
-          <p id="learn-description"></p>
-          <a id="learn-source" target="_blank" rel="noopener noreferrer"></a>
-          <figure id="learn-granulation" hidden>
-            <img src="./assets/granulation-vp9IzrXl.jpg" width="520" height="260" loading="lazy"
-              alt="Bright, irregular granules divided by a network of darker lanes on the Sun's surface" />
-            <figcaption>
-              Inouye Solar Telescope crop · NSO/AURA/NSF ·
-              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-            </figcaption>
-          </figure>
-        </article>
+      <aside id="learning" class="scroll-panel" aria-labelledby="learn-title" hidden>
+        <h2 id="learn-title">Learn about the Sun
+          <span class="panel-actions">
+            <a id="learn-atlas" href="./docs/references/atlas.html" target="_blank" rel="noopener noreferrer" aria-label="Open Solar Atlas">Atlas</a>
+          </span>
+        </h2>
+        <div id="learn-content" class="scroll-panel-body">
+          <div class="learn-options">
+            <label>
+              Frame selected topic
+              <input id="learn-auto-zoom" class="toggle-switch" type="checkbox" role="switch" checked />
+            </label>
+            <label>
+              Highlight selected topic
+              <input id="learn-highlights" class="toggle-switch" type="checkbox" role="switch" checked />
+            </label>
+          </div>
+          <ul id="learn-topics" aria-label="Solar concepts"></ul>
+          <p id="learn-note" hidden></p>
+          <article id="learn-info" aria-labelledby="learn-name" hidden>
+            <h3 id="learn-name"></h3>
+            <p id="learn-description"></p>
+            <a id="learn-source" target="_blank" rel="noopener noreferrer">Read in Solar Atlas</a>
+            <figure id="learn-preview">
+              <div class="learn-preview-image"><img width="520" height="260" loading="lazy" decoding="async" alt="" /></div>
+              <figcaption>
+                <a id="learn-preview-credit" target="_blank" rel="noopener noreferrer"></a>
+                <span id="learn-preview-license" hidden> · <a target="_blank" rel="noopener noreferrer">CC&nbsp;BY&nbsp;4.0</a></span>
+              </figcaption>
+            </figure>
+          </article>
+        </div>
       </aside>
       <aside id="stats" hidden>
         <h2>Performance</h2>
@@ -168,14 +313,26 @@
       <div id="charge" hidden><span></span><progress max="1" value="0"></progress></div>
       <div id="bottom-controls">
         <nav id="viewer-controls" aria-label="Solar viewer">
-          <div id="camera-modes" class="segmented" role="group" aria-label="Camera mode">
-            <button id="camera-orbit" type="button" aria-pressed="true" title="Drag to orbit the Sun">Orbit</button>
-            <button id="camera-flight" type="button" aria-pressed="false" title="Fly with WASD and Q/E">Free flight</button>
-            <button id="camera-inspect" type="button" aria-pressed="false" title="Hover to preview a close-up. Click to pin it. Escape pulls back.">Inspect</button>
+          <div id="camera-picker" class="picker picker-up">
+            <button id="camera-trigger" class="picker-toggle" type="button" title="Double-click to reset the view" aria-expanded="false" aria-controls="camera-modes" aria-labelledby="camera-label camera-current">
+              <span id="camera-label" hidden>Navigation:</span>
+              <svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+                <rect x="2" y="6" width="14" height="12" rx="2" />
+              </svg>
+              <span id="camera-current">Globe</span>
+              <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+            </button>
+            <div id="camera-modes" class="picker-popup" inert>
+              <div class="picker-options" role="group" aria-label="Camera modes">
+                <button id="camera-globe" type="button" aria-pressed="true" title="Drag the surface. Use Option (Alt), Command, or the middle button to tilt and turn.">Globe</button>
+                <button id="camera-flight" type="button" aria-pressed="false" title="Fly with WASD and Q/E">Free flight</button>
+              </div>
+            </div>
           </div>
           <div id="playback-controls" role="group" aria-label="Simulation and zoom">
             <button id="pause" title="Pause time (Space)"></button>
-            <button id="rotate-sun" title="Rotate Sun (O)" aria-pressed="false"></button>
+            <button id="rotate-sun" title="Rotate Sun (O)" aria-pressed="true"></button>
             <b></b>
             <button id="out" title="Zoom out (−)"></button>
             <output id="level">1.0×</output>
@@ -184,6 +341,14 @@
             <button id="erupt" title="Trigger an eruption"></button>
           </div>
         </nav>
+      </div>
+      <div id="utility-controls" role="group" aria-label="Viewer utilities">
+        <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing">
+          <i></i><span id="fps">–</span> FPS
+        </button>
+        <button id="full" title="Full screen (F)"></button>
+        <button id="defaults" title="Reset all settings"></button>
+        <button id="guide" aria-controls="help" aria-expanded="false" title="Controls (?)"></button>
       </div>
     </main>
   </body>

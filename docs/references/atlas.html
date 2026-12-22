@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Solar atlas · Helios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--base:#12100e;--panel:#1b1815;--line:#3b322a;--light:#faf0e4;--muted:#c7b9aa;--warm:#ffc386;--serif:"Instrument Serif", Georgia, serif;scroll-padding-top:calc(var(--header-height,5.6rem) + 1rem)}*{box-sizing:border-box}body{background:var(--base);color:var(--light);margin:0;font:1rem/1.6 Instrument Sans,system-ui,sans-serif}a{color:var(--warm);text-underline-offset:.23em}a:hover{color:var(--light)}:focus-visible{outline:2px solid var(--warm);outline-offset:3px}[hidden]{display:none!important}h1,h2,h3,p,figure{margin:0}.shell{width:min(74rem,100% - 3rem);margin-inline:auto}.skip{z-index:5;background:var(--base);padding:.4rem .8rem;position:absolute;top:.4rem;left:.7rem;transform:translateY(-180%)}.skip:focus{transform:none}.atlas-header{z-index:2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);background:#15120ff5;position:sticky;top:0}.masthead,.topic-nav,.subnav{align-items:center;min-height:2.8rem;display:flex}.masthead{justify-content:space-between;gap:.65rem}.atlas-identity{flex:none;align-items:center;gap:.65rem;display:flex}.viewer-link{color:var(--muted);align-items:center;gap:.27rem;font-size:.84rem;text-decoration:none;display:inline-flex}.viewer-link svg{fill:none;stroke:currentColor;stroke-width:1.7px;stroke-linecap:round;stroke-linejoin:round;width:1rem;height:1rem}.brand{white-space:nowrap;color:var(--light);align-items:center;gap:.5rem;font-weight:700;text-decoration:none;display:inline-flex}.brand-sun{background:var(--warm);border-radius:50%;flex:none;width:.85rem;height:.85rem;box-shadow:0 0 .75rem #ff9b4d70}.short-label{display:none}.topic-nav,.subnav{scrollbar-width:thin;gap:clamp(.4rem,1.75vw,1.5rem);overflow-x:auto}.topic-nav a,.subnav a{color:var(--muted);white-space:nowrap;border-bottom:2px solid #0000;flex:none;padding:.62rem .12rem .5rem;font-size:.92rem;text-decoration:none}.topic-nav a:hover,.subnav a:hover,.brand[aria-current]{color:var(--warm)}.topic-nav a[aria-current],.subnav a[aria-current]{border-bottom-color:var(--warm);color:var(--light)}.subnav{border-top:1px solid var(--line);min-height:2.15rem}.subnav a{padding-block:.32rem .22rem;font-size:.85rem}main{padding:clamp(1.7rem,4vw,3.5rem) 0 4rem}h1{font:400 clamp(3.5rem, 8.2vw, 7rem)/.94 var(--serif);letter-spacing:-.035em}h2{font:400 clamp(2.1rem, 4.7vw, 3.45rem)/1 var(--serif);letter-spacing:-.02em}h3{font-size:1.15rem;line-height:1.24}.intro{max-width:49rem;color:var(--muted);margin-top:.9rem;font-size:clamp(1.02rem,1.6vw,1.2rem)}.chapter-opening{border-bottom:1px solid var(--line);padding-bottom:1.8rem}.overview-lead{grid-template-columns:.91fr 1.09fr;align-items:center;gap:clamp(1.3rem,4vw,3.5rem);display:grid}.overview-lead h1 em{color:var(--warm);font-weight:400}.hero-photo .image{aspect-ratio:1.23;border:1px solid var(--line);border-radius:.55rem}.hero-photo figcaption{color:var(--muted);margin-top:.5rem;font-size:.83rem}.overview-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-top:1.85rem;display:grid}.overview-link{border-top:1px solid var(--line);flex-direction:column;gap:.32rem;padding:.8rem 0;text-decoration:none;display:flex}.overview-link strong{color:var(--light);font-size:1.05rem}.overview-link:hover strong{color:var(--warm)}.overview-link span{color:var(--muted);font-size:.9rem;line-height:1.4}.subtopic{margin-top:2.2rem}.subtopic+.subtopic{border-top:1px solid var(--line);margin-top:2.65rem;padding-top:1.85rem}.subtopic h2+p{color:var(--muted);max-width:54rem;margin-top:.55rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem;margin-top:1.15rem;display:grid}.plate{border:1px solid var(--line);background:var(--panel);border-radius:.55rem;flex-direction:column;min-width:0;display:flex;overflow:hidden}.image{aspect-ratio:4/3;background:#0d0b0a;display:block;overflow:hidden}a.image{cursor:zoom-in;position:relative}a.image:not(.unavailable):after{content:"";pointer-events:none;background:#15120fe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23faf0e4' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 5 5M8 10.5h5m-2.5-2.5v5'/%3E%3C/svg%3E") 50%/1.15rem no-repeat;border:1px solid #faf0e459;border-radius:.45rem;width:2.25rem;height:2.25rem;position:absolute;bottom:.65rem;right:.65rem}a.image:hover:after,a.image:focus-visible:after{border-color:var(--warm)}a.image:focus-visible{outline-offset:-4px}.image img,.image video{object-fit:contain;width:100%;height:100%;display:block}.image.unavailable{text-align:center;color:var(--muted);place-items:center;padding:1rem;display:grid}.copy{flex-direction:column;flex:1;gap:.52rem;padding:.9rem 1rem 1rem;display:flex}.instrument,.credit,.read-more{color:var(--muted);font-size:.84rem}.instrument{color:var(--warm)}.copy>p:not([class]){line-height:1.53}.credit{margin-top:auto;padding-top:.18rem}.source-links{flex-wrap:wrap;gap:.25rem .9rem;font-size:.87rem;display:flex}.read-more{margin-top:.8rem}.notes{color:var(--muted)}.notes li+li{margin-top:.45rem}footer{border-top:1px solid var(--line);color:var(--muted);margin-top:2.6rem;padding-top:1rem;font-size:.86rem}body:has(.image-viewer[open]){overflow:hidden}.image-viewer{border:1px solid var(--line);background:var(--base);width:calc(100% - clamp(1rem,4vw,3rem));max-width:none;height:calc(100% - clamp(1rem,4vh,3rem));max-height:none;color:var(--light);border-radius:.65rem;padding:.75rem;overflow:hidden}.image-viewer[open]{grid-template-rows:auto minmax(0,1fr);gap:.55rem;display:grid}.image-viewer::backdrop{background:#090706de}.image-viewer header{justify-content:space-between;align-items:center;gap:.65rem;display:flex}.image-viewer h2{letter-spacing:normal;font:600 .95rem/1.35 Instrument Sans,system-ui,sans-serif}.close-image{border:1px solid var(--line);background:var(--panel);width:2.5rem;height:2.5rem;color:var(--light);cursor:pointer;border-radius:.45rem;place-items:center;padding:0;font:1.4rem/1 system-ui,sans-serif;display:grid}.close-image:hover{border-color:var(--warm);color:var(--warm)}.enlarged-image{min-width:0;min-height:0;color:var(--light);cursor:zoom-out;background:#0b0908;border:0;border-radius:.35rem;padding:0}.enlarged-image img{object-fit:contain;width:100%;height:100%;display:block}@media (width<=790px){.shell{width:min(74rem,100% - 1.6rem)}.overview-lead{grid-template-columns:1fr 1fr}.overview-links{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (width<=600px){.masthead{gap:.45rem}.wide-label{display:none}.short-label{display:inline}.brand{gap:.3rem;padding:.6rem .12rem;font-size:.88rem}.topic-nav{justify-content:flex-start;gap:.4rem}.topic-nav a,.subnav a{font-size:.8rem}.overview-lead,.grid{grid-template-columns:1fr}.hero-photo{max-width:29rem}.overview-links{gap:.5rem 1rem;margin-top:1rem}}</style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="atlas-header">
+    <div class="shell masthead">
+      <div class="atlas-identity">
+        <a class="viewer-link" href="../../index.html" aria-label="Back to Helios viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7m-7 7h14"/></svg><span class="wide-label">Viewer</span></a>
+        <a class="brand" href="#overview" data-entry aria-label="Solar atlas overview"><span class="brand-sun wide-label" aria-hidden="true"></span><span class="wide-label" aria-hidden="true">Solar atlas</span><span class="short-label" aria-hidden="true">Atlas</span></a>
+      </div>
+      <nav class="topic-nav" aria-label="Atlas topics">
+        <a href="#surface" data-entry>Surface</a>
+        <a href="#atmosphere" data-entry>Atmosphere</a>
+        <a href="#arcs" data-entry aria-label="Magnetic arcs"><span class="wide-label">Magnetic arcs</span><span class="short-label">Arcs</span></a>
+        <a href="#eruptions" data-entry>Eruptions</a>
+        <a href="#sources" data-entry>Sources</a>
+      </nav>
+    </div>
+    <nav class="shell subnav" aria-label="On this page" hidden></nav>
+  </header>
+
+  <main class="shell" id="content" tabindex="-1">
+      <article id="overview" data-topic aria-labelledby="overview-title">
+        <div class="overview-lead">
+          <div>
+            <h1 id="overview-title" tabindex="-1">The Sun<br> <em>in detail.</em></h1>
+            <p class="intro">An observation atlas for Helios, from thousand-kilometre granules on the visible surface to eruptions that travel far beyond the corona.</p>
+            <p class="intro">Start with a topic, then open a close-up or time-lapse. Some images use assigned colours or enhanced contrast. Use them to compare shapes, scale and motion.</p>
+          </div>
+          <figure class="hero-photo">
+            <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000923/GSFC_20171208_Archive_e000923~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full solar-disc observation">
+              <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000923/GSFC_20171208_Archive_e000923~orig.jpg" alt="The full solar disc with a large group of dark sunspots and a darker edge" fetchpriority="high" decoding="async">
+            </a>
+            <figcaption>Active region AR 12192 on the full disc, October 2014 · <a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e000923" target="_blank" rel="noopener noreferrer">NASA / Solar Dynamics Observatory</a></figcaption>
+          </figure>
+        </div>
+        <nav class="overview-links" aria-label="Browse the observations">
+          <a class="overview-link" href="#surface"><strong>Surface →</strong><span>Photosphere, granules, sunspots and light bridges</span></a>
+          <a class="overview-link" href="#atmosphere"><strong>Atmosphere →</strong><span>Chromosphere, spicules, corona and solar wind</span></a>
+          <a class="overview-link" href="#arcs"><strong>Magnetic arcs →</strong><span>Coronal loops, filaments, prominences and rain</span></a>
+          <a class="overview-link" href="#eruptions"><strong>Eruptions →</strong><span>Flare flashes, rising filaments and CMEs</span></a>
+        </nav>
+        <section class="subtopic" id="reading-observations" data-subtopic="Reading the images" aria-labelledby="reading-title">
+          <h2 id="reading-title" tabindex="-1">Reading the observations</h2>
+          <p>Visible-light images show the photosphere and resolve sunspots. Hydrogen-line and ultraviolet images reveal different material above it. Eclipse photos and coronagraphs suppress the bright disc so the faint outer corona becomes visible. The same region can look very different in these views.</p>
+          <p class="read-more"><a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener noreferrer">NASA Sun facts and layers</a> · <a href="https://science.nasa.gov/svs/jewel-box-sun/" target="_blank" rel="noopener noreferrer">Compare wavelengths in NASA’s Jewel Box Sun</a></p>
+        </section>
+      </article>
+      <article id="surface" data-topic aria-labelledby="surface-title">
+        <header class="chapter-opening">
+          <h1 id="surface-title" tabindex="-1">Solar surface</h1>
+          <p class="intro">The photosphere is the thin layer of plasma from which most visible sunlight escapes. Convection shapes its grain, and strong magnetic fields interrupt it around sunspots.</p>
+        </header>
+        <section class="subtopic" id="photosphere" data-subtopic="Photosphere" aria-labelledby="photosphere-title">
+          <h2 id="photosphere-title" tabindex="-1">Photosphere and the full disc</h2>
+          <p>Across the disc, compare the broad centre-to-edge dimming with the much smaller dark patches from sunspots. At the limb, the slanted line of sight samples shallower, cooler layers.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000923/GSFC_20171208_Archive_e000923~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for An active region in context">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000923/GSFC_20171208_Archive_e000923~orig.jpg" alt="Full solar disc with dark spots clustered along its southern half" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · October 2014</p>
+                <h3>An active region in context</h3>
+                <p>Use the full disc to judge scale. Even AR 12192, one of the largest sunspot groups in its cycle, spans a limited part of the visible Sun.</p>
+                <p class="credit">NASA / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e000923" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="read-more"><a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener noreferrer">NASA on the solar layers</a></p>
+        </section>
+        <section class="subtopic" id="granulation" data-subtopic="Granulation" aria-labelledby="granulation-title">
+          <h2 id="granulation-title" tabindex="-1">Granules, dark lanes and bright points</h2>
+          <p>Hot plasma rises inside bright cells roughly 1,000 km across, spreads and cools, then sinks along dark lanes. Watch the shared boundaries move as one cell grows or splits.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://nso1.b-cdn.net/wp-content/uploads/2016/04/Crop-Image-full.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for The shape of a granule">
+                <img src="https://nso1.b-cdn.net/wp-content/uploads/2016/04/Crop-Image-full-1024x1024.jpg" alt="A high-resolution field of irregular bright granules separated by dark lanes" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Inouye Solar Telescope · 789 nm</p>
+                <h3>The shape of a granule</h3>
+                <p>Look for varied cell sizes, irregular junctions and occasional bright knots in the lanes. The warm palette is a processing choice.</p>
+                <p class="credit">NSO / AURA / NSF · CC BY 4.0</p>
+                <div class="source-links"><a href="https://nso.edu/press-release/inouye-solar-telescope-first-light/" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://hinode.nao.ac.jp/gallery/thumb_SOT_granule.png" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Granulation in motion">
+                <img src="https://hinode.nao.ac.jp/gallery/thumb_SOT_granule.png" alt="Mottled granulation in a Hinode thumbnail" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Hinode · Solar Optical Telescope</p>
+                <h3>Granulation in motion</h3>
+                <p>Follow one bright cell for several frames in the time-lapse. Its outline deforms as neighbours expand and lanes shift.</p>
+                <p class="credit">NAOJ / JAXA</p>
+                <div class="source-links"><a href="https://hinode.nao.ac.jp/en/gallery/" target="_blank" rel="noopener noreferrer">Source and credit</a> <a href="https://hinode.nao.ac.jp/gallery/SOT_granule.mp4" target="_blank" rel="noopener noreferrer">Play time-lapse</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://nso1.b-cdn.net/wp-content/uploads/2025/06/3SolarPhotospherewithZoom.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Fine stripes along cell walls">
+                <img src="https://nso1.b-cdn.net/wp-content/uploads/2025/06/3SolarPhotospherewithZoom-1024x794.jpg" alt="Granular surface with an inset magnifying narrow parallel stripes along a cell wall" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Inouye Solar Telescope · G band, 430 nm</p>
+                <h3>Fine stripes along cell walls</h3>
+                <p>The inset resolves striations about 20–50 km wide. They occupy small parts of selected granular walls and are much narrower than the cells.</p>
+                <p class="credit">NSF / NSO / AURA</p>
+                <div class="source-links"><a href="https://nso.edu/press-release/magnetic-curtains-on-the-sun-nsf-inouye-solar-telescope-reveals-ultra-fine-striations-in-solar-surface/" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://upload.wikimedia.org/wikipedia/commons/e/ee/Solar_Granulation_with_Filigrees.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Bright filigree in dark lanes">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Solar_Granulation_with_Filigrees.jpg" alt="Granulation with tiny bright points and chains between cells" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Independent solar imaging</p>
+                <h3>Bright filigree in dark lanes</h3>
+                <p>Small magnetic concentrations can appear as bright points or broken chains. Compare their sparse distribution with the larger bright granule interiors.</p>
+                <p class="credit">Shaihulud D. D. · CC BY-SA 4.0</p>
+                <div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Solar_Granulation_with_Filigrees.jpg" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="subtopic" id="sunspots" data-subtopic="Sunspots" aria-labelledby="sunspots-title">
+          <h2 id="sunspots-title" tabindex="-1">Umbra, penumbra and light bridges</h2>
+          <p>Strong magnetic fields reduce convective heat transport. The cooler umbra appears dark, and more inclined fields in the penumbra organise the surrounding plasma into thin filaments.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://nso1.b-cdn.net/wp-content/uploads/2020/11/reconstruction3_lin-CC12-1024x1024.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Umbra and penumbra">
+                <img src="https://nso1.b-cdn.net/wp-content/uploads/2020/11/reconstruction3_lin-CC12-1024x1024.jpg" alt="A dark sunspot umbra with a surrounding ring of directional penumbral filaments" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Inouye Solar Telescope · 530 nm, colourised</p>
+                <h3>Umbra and penumbra</h3>
+                <p>Compare the dark mottled core, long directional threads, and ragged penumbral tips where they meet the granules.</p>
+                <p class="credit">NSO / AURA / NSF</p>
+                <div class="source-links"><a href="https://nso.edu/press-release/inouye-solar-telescope-releases-first-image-of-a-sunspot/" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <div class="image">
+                <video controls playsinline preload="none" aria-label="Penumbral motion across an hour"
+                  poster="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Sunspot_AR11084_02Jul2010_SST.webm/960px-Sunspot_AR11084_02Jul2010_SST.webm.jpg"
+                  src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Sunspot_AR11084_02Jul2010_SST.webm"></video>
+              </div>
+              <div class="copy">
+                <p class="instrument">Swedish 1-m Solar Telescope · 395.4 nm wideband</p>
+                <h3>Penumbral motion across an hour</h3>
+                <p>Use the 10,000 km scale bar to compare the spot with nearby cells. The spot remains recognisable while its edge and filaments evolve.</p>
+                <p class="credit">Mats Carlsson, Viggo Hansteen and Luc Rouppe van der Voort · University of Oslo · CC BY-SA 4.0</p>
+                <div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Sunspot_AR11084_02Jul2010_SST.webm" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://hinode.nao.ac.jp/gallery/thumb_SOT20070503_lightbridge_bw.png" target="_blank" rel="noopener noreferrer" aria-label="Open full image for A bright bridge across the umbra">
+                <img src="https://hinode.nao.ac.jp/gallery/thumb_SOT20070503_lightbridge_bw.png" alt="Grayscale sunspot with a bright intrusion across its dark centre" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Hinode · Solar Optical Telescope</p>
+                <h3>A bright bridge across the umbra</h3>
+                <p>Light bridges are bright intrusions into a spot’s dark core. The time-lapse shows change inside a bridge whose overall shape persists.</p>
+                <p class="credit">NAOJ / JAXA</p>
+                <div class="source-links"><a href="https://hinode.nao.ac.jp/en/gallery/" target="_blank" rel="noopener noreferrer">Source and credit</a> <a href="https://hinode.nao.ac.jp/gallery/SOT20070503_lightbridge_bw.mp4" target="_blank" rel="noopener noreferrer">Play time-lapse</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="read-more"><a href="https://science.nasa.gov/sun/sunspots/" target="_blank" rel="noopener noreferrer">NASA’s guide to sunspots</a></p>
+        </section>
+      </article>
+      <article id="atmosphere" data-topic aria-labelledby="atmosphere-title">
+        <header class="chapter-opening">
+          <h1 id="atmosphere-title" tabindex="-1">Solar atmosphere</h1>
+          <p class="intro">Just above the visible surface, spicules rise through the chromosphere. Farther out, the hot, thin corona takes shape around magnetic fields and supplies the solar wind.</p>
+        </header>
+        <section class="subtopic" id="chromosphere" data-subtopic="Chromosphere" aria-labelledby="chromosphere-title">
+          <h2 id="chromosphere-title" tabindex="-1">Chromosphere and spicules</h2>
+          <p>The chromosphere is the thin layer above the photosphere. Near the limb, the view puts short-lived jets in profile. During totality, hydrogen emission can make the low chromosphere appear pink or red.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001916/GSFC_20171208_Archive_e001916~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for A forest of narrow jets">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001916/GSFC_20171208_Archive_e001916~medium.jpg" alt="Fine jets extending into the atmosphere above the Sun’s edge" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Spicule observations</p>
+                <h3>A forest of narrow jets</h3>
+                <p>Compare the thin, irregular threads near the limb. Some spicules reach into higher, hotter layers as the jet material evolves.</p>
+                <p class="credit">NASA / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001916" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="read-more"><a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener noreferrer">NASA on the chromosphere</a> · <a href="https://hinode.nao.ac.jp/en/gallery/" target="_blank" rel="noopener noreferrer">Hinode observations, including the Learn preview</a></p>
+        </section>
+        <section class="subtopic" id="corona" data-subtopic="Corona" aria-labelledby="corona-title">
+          <h2 id="corona-title" tabindex="-1">Corona and streamers</h2>
+          <p>The Sun’s outer atmosphere is hot, diffuse plasma organised in part by magnetic fields. Total eclipses expose its outer shape in visible light. Extreme ultraviolet observations show smaller structures closer to the disc.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GRC-2024-C-02634/GRC-2024-C-02634~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for The corona during totality">
+                <img src="https://images-assets.nasa.gov/image/GRC-2024-C-02634/GRC-2024-C-02634~medium.jpg" alt="Total eclipse with a white solar corona surrounding the dark Moon" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Earth-based photography · 8 April 2024</p>
+                <h3>The corona during totality</h3>
+                <p>The Moon covers the bright photosphere, revealing the faint halo. Compare the wisps extending outward with the sharp solar edge in the surface images.</p>
+                <p class="credit">NASA / Glenn Research Center / Jordan Salkin</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GRC-2024-C-02634" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="read-more"><a href="https://spaceplace.nasa.gov/sun-corona/en/" target="_blank" rel="noopener noreferrer">NASA on the solar corona</a></p>
+        </section>
+        <section class="subtopic" id="solar-wind" data-subtopic="Solar wind" aria-labelledby="solar-wind-title">
+          <h2 id="solar-wind-title" tabindex="-1">Coronal holes and solar wind</h2>
+          <p>A continuous outflow of charged particles escapes from the corona. Fast wind often streams from coronal holes, where magnetic field lines extend into space and lower-density plasma emits less ultraviolet light.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000759/GSFC_20171208_Archive_e000759~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Two coronal holes">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000759/GSFC_20171208_Archive_e000759~medium.jpg" alt="Ultraviolet solar disc with a broad dark opening near the south pole" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Extreme ultraviolet</p>
+                <h3>Two coronal holes</h3>
+                <p>The large polar dark patch marks a region of the outer atmosphere with weaker emission. Compare it with a sunspot in visible light to see the difference in size and structure.</p>
+                <p class="credit">NASA / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e000759" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://assets.science.nasa.gov/dynamicimage/assets/science/hpd/solar-physics/WISPR%20screencap.png?w=956&amp;h=1019&amp;fit=clip" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Solar wind in motion">
+                <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/hpd/solar-physics/WISPR%20screencap.png?w=956&amp;h=1019&amp;fit=clip" alt="Processed Parker Solar Probe image of plasma structures streaming away from the Sun" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">Parker Solar Probe · WISPR</p>
+                <h3>Solar wind in motion</h3>
+                <p>White-light imaging of scattered sunlight lets Parker follow structures moving outward. Open the mission article for the sequence and its annotations.</p>
+                <p class="credit">NASA / Johns Hopkins APL / Naval Research Laboratory</p>
+                <div class="source-links"><a href="https://science.nasa.gov/missions/parker-solar-probe/nasas-parker-solar-probe-snaps-closest-ever-images-to-sun/" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="read-more"><a href="https://www.swpc.noaa.gov/phenomena/coronal-holes" target="_blank" rel="noopener noreferrer">NOAA on coronal holes and high-speed streams</a></p>
+        </section>
+      </article>
+      <article id="arcs" data-topic aria-labelledby="arcs-title">
+        <header class="chapter-opening">
+          <h1 id="arcs-title" tabindex="-1">Magnetic arcs</h1>
+          <p class="intro">Glowing plasma outlines curved magnetic structures. Compare narrow loop bundles, the broader material in prominences, and condensations travelling back down the arches.</p>
+        </header>
+        <section class="subtopic" id="coronal-loops" data-subtopic="Loops" aria-labelledby="coronal-loops-title">
+          <h2 id="coronal-loops-title" tabindex="-1">Coronal loops</h2>
+          <p>Extreme ultraviolet observations pick out bundles of magnetically guided plasma above active regions. The visible strands give clues to the field’s shape. Compare their width, taper and overlap.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001035/GSFC_20171208_Archive_e001035~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Sweeping arches and loops">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001035/GSFC_20171208_Archive_e001035~orig.jpg" alt="Nested bright and thin arching loops above the limb in ultraviolet" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Extreme ultraviolet</p>
+                <h3>Sweeping arches and loops</h3>
+                <p>Two active regions show several loop heights and directions at once. The thinner strands leave dark gaps where the bundles separate.</p>
+                <p class="credit">NASA / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001035" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/PIA21764/PIA21764~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Coils after a filament disruption">
+                <img src="https://images-assets.nasa.gov/image/PIA21764/PIA21764~medium.jpg" alt="Compact twisted arcs of glowing plasma in an active region" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Extreme ultraviolet</p>
+                <h3>Coils after a filament disruption</h3>
+                <p>Short, closely spaced coils form a fine bundle. Compare their tight curvature with the taller loops in the other close-up.</p>
+                <p class="credit">NASA / GSFC / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/PIA21764" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/PIA22645/PIA22645~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for A loop system over two days">
+                <img src="https://images-assets.nasa.gov/image/PIA22645/PIA22645~medium.jpg" alt="Bright loop bundle over one solar active region" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Extreme ultraviolet</p>
+                <h3>A loop system over two days</h3>
+                <p>Individual strands brighten and fade while the active region remains identifiable. Open the sequence to see overlapping bundles change at different rates.</p>
+                <p class="credit">NASA / GSFC / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/PIA22645" target="_blank" rel="noopener noreferrer">Source and credit</a> <a href="https://photojournal.jpl.nasa.gov/catalog/PIA22645" target="_blank" rel="noopener noreferrer">Watch the observing sequence</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="subtopic" id="prominences" data-subtopic="Prominences" aria-labelledby="prominences-title">
+          <h2 id="prominences-title" tabindex="-1">Prominences and filaments</h2>
+          <p>A prominence is cool, dense plasma held above the surface by magnetic fields. It can glow against dark space at the limb or register as a dark filament when seen against the bright disc.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/PIA21768/PIA21768~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for A prominence seen from the side">
+                <img src="https://images-assets.nasa.gov/image/PIA21768/PIA21768~medium.jpg" alt="Elevated prominence with streaming strands along the solar limb" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Extreme ultraviolet</p>
+                <h3>A prominence seen from the side</h3>
+                <p>See the uneven outline and threads moving within the elevated structure. This limb angle makes the height above the Sun easy to judge.</p>
+                <p class="credit">NASA / GSFC / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/PIA21768" target="_blank" rel="noopener noreferrer">Source and credit</a> <a href="https://photojournal.jpl.nasa.gov/catalog/PIA21768" target="_blank" rel="noopener noreferrer">Watch the observing sequence</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001936/GSFC_20171208_Archive_e001936~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for A filament seen across the disc">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001936/GSFC_20171208_Archive_e001936~medium.jpg" alt="Long solar filament traced along the face of the Sun" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">STEREO Behind · Extreme ultraviolet</p>
+                <h3>A filament seen across the disc</h3>
+                <p>Follow the long dark structure in the wider view. The observation shows how far a filament can extend along the disc before lifting away.</p>
+                <p class="credit">NASA / STEREO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001936" target="_blank" rel="noopener noreferrer">Source and credit</a> <a href="https://www.flickr.com/photos/gsfc/5258354738" target="_blank" rel="noopener noreferrer">Watch the eruption</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="subtopic" id="coronal-rain" data-subtopic="Coronal rain" aria-labelledby="coronal-rain-title">
+          <h2 id="coronal-rain-title" tabindex="-1">Coronal rain</h2>
+          <p>As plasma in a loop cools and condenses, dense material can travel back toward the Sun along a curved magnetic field. Time-lapses reveal the descending knots.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002082/GSFC_20171208_Archive_e002082~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Rain on overlapping arches">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002082/GSFC_20171208_Archive_e002082~orig.jpg" alt="Several delicate loops of glowing plasma with strands descending from their tops" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">TRACE · Extreme ultraviolet</p>
+                <h3>Rain on overlapping arches</h3>
+                <p>In this close-up, the glowing arches trace paths back toward their footpoints. Compare the loop envelope with much finer bright strands inside it.</p>
+                <p class="credit">NASA / GSFC / TRACE</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e002082" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a011100/a011168/Raining_Loops_Still_2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for Condensations falling along loops">
+                <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a011100/a011168/Raining_Loops_Still_2.jpg" alt="Glowing coronal loops over the edge of the Sun" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Extreme ultraviolet</p>
+                <h3>Condensations falling along loops</h3>
+                <p>Watch the 19 July 2012 sequence for bright plasma descending along curved paths after the flare. Track one condensation against the loop it follows.</p>
+                <p class="credit">NASA / GSFC / SDO</p>
+                <div class="source-links"><a href="https://science.nasa.gov/svs/sdo-sees-fiery-looping-rain-on-the-sun/" target="_blank" rel="noopener noreferrer">Source and credit</a> <a href="https://science.nasa.gov/svs/sdo-sees-fiery-looping-rain-on-the-sun/" target="_blank" rel="noopener noreferrer">Watch the time-lapse</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </article>
+      <article id="eruptions" data-topic aria-labelledby="eruptions-title">
+        <header class="chapter-opening">
+          <h1 id="eruptions-title" tabindex="-1">Solar eruptions</h1>
+          <p class="intro">An active region can flash, lift material from the surface and launch an outflow. Compare the light from a flare with the shape and travel of the plasma it may accompany.</p>
+        </header>
+        <section class="subtopic" id="flares" data-subtopic="Flares" aria-labelledby="flares-title">
+          <h2 id="flares-title" tabindex="-1">Solar flares</h2>
+          <p>A flare is a rapid release of stored magnetic energy, observed as a burst of radiation. Look for a compact brightening, sometimes with bright ribbons near the footpoints of newly formed loops.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001163/GSFC_20171208_Archive_e001163~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for X-class flare in a wider view">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001163/GSFC_20171208_Archive_e001163~medium.jpg" alt="Full ultraviolet solar disc with a compact bright flare" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · 304 and 171 Å blend · 29 March 2014</p>
+                <h3>X-class flare in a wider view</h3>
+                <p>Notice how local the brightest patch is compared with the disc. The blended channels retain texture around the flash and structures beyond it.</p>
+                <p class="credit">NASA / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001163" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000920/GSFC_20171208_Archive_e000920~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for A flash over a large active region">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000920/GSFC_20171208_Archive_e000920~medium.jpg" alt="Bright solar flare visible above the large active region AR 12192" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · Extreme ultraviolet · October 2014</p>
+                <h3>A flash over a large active region</h3>
+                <p>Compare this eruption with the visible-light view of AR 12192 on the Surface page. The region that appeared dark in visible light can be bright in ultraviolet during a flare.</p>
+                <p class="credit">NASA / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e000920" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="read-more"><a href="https://science.nasa.gov/sun/solar-storms-and-flares/" target="_blank" rel="noopener noreferrer">NASA on solar storms and flares</a> · <a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001011" target="_blank" rel="noopener noreferrer">24 August 2014 flare shown in Learn</a></p>
+        </section>
+        <section class="subtopic" id="filament-lift" data-subtopic="Filament lift" aria-labelledby="filament-lift-title">
+          <h2 id="filament-lift-title" tabindex="-1">Filament lift-off</h2>
+          <p>A filament can rise when the magnetic structure supporting it becomes unstable. A side view reveals how a broad sheet or bundle can stretch, rise and retain threads of different sizes.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002168/GSFC_20171208_Archive_e002168~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for An erupting prominence at the limb">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002168/GSFC_20171208_Archive_e002168~orig.jpg" alt="Curved prominence lifting from the solar limb with irregular glowing strands" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · 30 March 2010</p>
+                <h3>An erupting prominence at the limb</h3>
+                <p>Follow the uneven front and long, slender strands near the footpoints. The limb perspective separates the rising plasma from the bright disc.</p>
+                <p class="credit">NASA / GSFC / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e002168" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001661/GSFC_20171208_Archive_e001661~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for A filament leaving the Sun">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001661/GSFC_20171208_Archive_e001661~medium.jpg" alt="Wide solar disc and a large rising filament lifting away at the limb" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SDO · 304 and 171 Å blend · 31 August 2012</p>
+                <h3>A filament leaving the Sun</h3>
+                <p>Compare the filament before and after lift-off in the sequence. The same event continues outward as a coronal mass ejection.</p>
+                <p class="credit">NASA / GSFC / SDO</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001661" target="_blank" rel="noopener noreferrer">Source and credit</a> <a href="https://science.nasa.gov/svs/august-31-2012-magnificent-cme/" target="_blank" rel="noopener noreferrer">Watch the eruption</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="subtopic" id="cme" data-subtopic="Mass ejections" aria-labelledby="cme-title">
+          <h2 id="cme-title" tabindex="-1">Coronal mass ejections</h2>
+          <p>A CME carries plasma and embedded magnetic field outward into space. Coronagraphs block the bright disc to track the expanding front. Flares and CMEs sometimes accompany one another and can occur separately.</p>
+          <div class="grid">
+            <article class="plate">
+              <a class="image" href="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002109/GSFC_20171208_Archive_e002109~orig.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full image for An expanding front outside the disc">
+                <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002109/GSFC_20171208_Archive_e002109~medium.jpg" alt="Broad CME plume spreading outward from the centre of a coronagraph composite" loading="lazy" decoding="async">
+              </a>
+              <div class="copy">
+                <p class="instrument">SOHO · LASCO C2 / EIT composite</p>
+                <h3>An expanding front outside the disc</h3>
+                <p>The coronagraph reveals a broad front far beyond the Sun. NASA rotated this image and inserted an ultraviolet disc image from a different date inside the occulting region.</p>
+                <p class="credit">NASA / GSFC / SOHO / ESA</p>
+                <div class="source-links"><a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e002109" target="_blank" rel="noopener noreferrer">Source and credit</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="read-more"><a href="https://www.swpc.noaa.gov/phenomena/coronal-mass-ejections" target="_blank" rel="noopener noreferrer">NOAA on coronal mass ejections</a> · <a href="https://science.nasa.gov/svs/august-31-2012-magnificent-cme/" target="_blank" rel="noopener noreferrer">See the 31 August event in coronagraph footage</a></p>
+        </section>
+      </article>
+      <article id="sources" data-topic aria-labelledby="sources-title">
+        <header class="chapter-opening">
+          <h1 id="sources-title" tabindex="-1">Sources and archives</h1>
+          <p class="intro">The image cards link to the original records, where you can find instrument details, full-resolution observations and usage terms.</p>
+        </header>
+        <section class="subtopic" id="observatories" data-subtopic="Observatories" aria-labelledby="observatories-title">
+          <h2 id="observatories-title" tabindex="-1">Observatories and background</h2>
+          <ul class="notes">
+            <li>Photosphere, layers and scale. <a href="https://science.nasa.gov/sun/facts/">NASA Sun facts</a></li>
+            <li>High-resolution ground-based close-ups of convection and magnetic structure. <a href="https://nso.edu/press-release/inouye-solar-telescope-first-light/">Inouye Solar Telescope first light</a></li>
+            <li>Optical time-lapses of granulation and sunspot structure. <a href="https://hinode.nao.ac.jp/en/gallery/">Hinode gallery</a></li>
+            <li>Visible-light and ultraviolet views of the disc and active regions. <a href="https://science.nasa.gov/mission/sdo/">NASA Solar Dynamics Observatory</a> · <a href="https://sdo.gsfc.nasa.gov/data/channels.php">Instrument channels</a></li>
+            <li>Flares, coronal holes, and how to recognise an ejection in coronagraph images. <a href="https://www.swpc.noaa.gov/phenomena">NOAA space weather phenomena</a></li>
+          </ul>
+        </section>
+        <section class="subtopic" id="research-archive" data-subtopic="Image archives" aria-labelledby="research-archive-title">
+          <h2 id="research-archive-title" tabindex="-1">Image and video archives</h2>
+          <p>Explore additional observations from the missions and telescopes featured in the Atlas.</p>
+          <ul class="notes">
+            <li><a href="https://images.nasa.gov/">NASA Image and Video Library</a></li>
+            <li><a href="https://svs.gsfc.nasa.gov/">NASA Scientific Visualization Studio</a></li>
+            <li><a href="https://sdo.gsfc.nasa.gov/data/">Solar Dynamics Observatory data and images</a></li>
+            <li><a href="https://nso.edu/gallery/">National Solar Observatory image gallery</a></li>
+          </ul>
+        </section>
+      </article>
+
+    <footer>Helios observation references · <a href="#overview">Atlas overview</a> · <a href="#sources">Sources and archives</a></footer>
+  </main>
+  <dialog class="image-viewer" aria-labelledby="image-viewer-title">
+    <header>
+      <h2 id="image-viewer-title"></h2>
+      <form method="dialog"><button class="close-image" type="submit" aria-label="Close enlarged image" autofocus>×</button></form>
+    </header>
+    <button class="enlarged-image" type="button" aria-label="Return to gallery">
+      <img alt="">
+    </button>
+  </dialog>
+  <script>
+    const atlasHeader = document.querySelector('.atlas-header')
+    const subnav = document.querySelector('.subnav')
+    const chapters = [...document.querySelectorAll('[data-topic]')]
+    const entries = [...document.querySelectorAll('[data-entry]')]
+    const imageViewer = document.querySelector('.image-viewer')
+    const viewerTitle = document.querySelector('#image-viewer-title')
+    const viewerImage = imageViewer.querySelector('img')
+    let previewUrl
+    let openChapter
+    let sections = []
+    let sectionLinks = []
+
+    function highlightSection() {
+      const edge = atlasHeader.getBoundingClientRect().bottom + 30
+      let active = sections[0]
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= edge) active = section
+      }
+      for (const link of sectionLinks) {
+        if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      }
+    }
+
+    function sizeHeader() {
+      document.documentElement.style.setProperty('--header-height', atlasHeader.offsetHeight + 'px')
+    }
+
+    function navigate(moveFocus = false) {
+      const target = document.getElementById(location.hash.slice(1))
+      const chapter = (target?.id === 'content' ? openChapter : target?.closest('[data-topic]')) ?? chapters[0]
+      if (chapter !== openChapter) {
+        if (openChapter) {
+          for (const movie of openChapter.querySelectorAll('video')) movie.pause()
+        }
+        for (const item of chapters) item.hidden = item !== chapter
+        for (const entry of entries) {
+          if (entry.hash === '#' + chapter.id) entry.setAttribute('aria-current', 'page')
+          else entry.removeAttribute('aria-current')
+        }
+        sections = [...chapter.querySelectorAll('[data-subtopic]')]
+        sectionLinks = sections.map((section) => {
+          const link = document.createElement('a')
+          link.href = '#' + section.id
+          link.textContent = section.dataset.subtopic
+          return link
+        })
+        subnav.replaceChildren(...sectionLinks)
+        subnav.hidden = sectionLinks.length === 0
+        document.title = chapter.querySelector('h1').textContent.trim() + ' · Helios solar atlas'
+        openChapter = chapter
+      }
+
+      sizeHeader()
+      if (target && target !== chapter && chapter.contains(target)) {
+        target.scrollIntoView()
+        if (moveFocus) target.querySelector('h2')?.focus({ preventScroll: true })
+      } else {
+        window.scrollTo(0, 0)
+        if (moveFocus && target?.id !== 'content')
+          chapter.querySelector('h1').focus({ preventScroll: true })
+      }
+      highlightSection()
+    }
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      const link = event.target.closest('a.image')
+      const preview = link?.querySelector('img')
+      if (!preview || !imageViewer.showModal) return
+
+      event.preventDefault()
+      viewerTitle.textContent = link.parentElement.querySelector('h3, figcaption')?.textContent.trim() || preview.alt
+      viewerImage.alt = preview.alt
+      previewUrl = preview.currentSrc || preview.src
+      viewerImage.src = link.href
+      imageViewer.showModal()
+    })
+    imageViewer.querySelector('.enlarged-image').addEventListener('click', () => imageViewer.close())
+    imageViewer.addEventListener('click', (event) => {
+      if (event.target === imageViewer) imageViewer.close()
+    })
+    imageViewer.addEventListener('close', () => {
+      if (!imageViewer.open) viewerImage.removeAttribute('src')
+    })
+    viewerImage.addEventListener('error', () => {
+      if (imageViewer.open && viewerImage.src !== previewUrl) viewerImage.src = previewUrl
+    })
+
+    // Keep the source link available if a thumbnail cannot load.
+    document.addEventListener('error', (event) => {
+      const image = event.target
+      if (!(image instanceof HTMLImageElement)) return
+      const link = image.closest('a.image')
+      if (!link) return
+      link.classList.add('unavailable')
+      const fallback = document.createElement('span')
+      fallback.textContent = 'Open the source image'
+      image.replaceWith(fallback)
+    }, true)
+
+    new ResizeObserver(() => {
+      sizeHeader()
+      highlightSection()
+    }).observe(atlasHeader)
+    addEventListener('scroll', highlightSection, { passive: true })
+    addEventListener('hashchange', () => {
+      if (imageViewer.open) imageViewer.close()
+      navigate(true)
+    })
+    navigate()
+  </script>
+</body>
+</html>
