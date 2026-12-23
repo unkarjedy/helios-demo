@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-BMabR6K_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CMIvCMT3.css">
+    <script type="module" crossorigin src="./assets/index-CJk8zPQY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dl2aryiu.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -68,13 +68,13 @@
                   <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
                   <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
                 </svg>
-                <span id="look-current">Cinematic</span>
+                <span id="look-current">Neutral</span>
                 <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
               </button>
               <div id="look-options" class="picker-popup" inert>
                 <div class="picker-options" role="group" aria-label="Solar looks">
-                  <button id="look-cinematic" type="button" aria-pressed="true">Cinematic</button>
-                  <button id="look-natural" type="button" aria-pressed="false">Natural</button>
+                  <button id="look-cinematic" type="button" aria-pressed="false">Cinematic</button>
+                  <button id="look-natural" type="button" aria-pressed="true">Neutral</button>
                   <button id="look-quiet" type="button" aria-pressed="false">Quiet Sun</button>
                   <div id="saved-looks" role="group" aria-label="Saved looks" hidden></div>
                 </div>
@@ -134,22 +134,22 @@
           <small role="status" id="notice"></small>
           <input type="file" hidden id="file" accept=".json" />
           <section id="surface-relief" aria-labelledby="surface-relief-title">
-            <h3 id="surface-relief-title">Surface relief</h3>
-            <div class="relief-modes" role="group" aria-label="Surface relief method">
-              <button type="button" data-relief-mode="0" aria-pressed="true">Baseline</button>
-              <button type="button" data-relief-mode="1" aria-pressed="false">Bump</button>
-              <button type="button" data-relief-mode="2" aria-pressed="false">Displacement</button>
+            <h3 id="surface-relief-title">Granule depth</h3>
+            <div class="relief-modes" role="group" aria-label="Granule depth mode">
+              <button type="button" data-relief-mode="0" aria-pressed="false">Flat</button>
+              <button type="button" data-relief-mode="1" aria-pressed="true">Bump shading</button>
+              <button type="button" data-relief-mode="2" aria-pressed="false">Displaced</button>
             </div>
             <p id="relief-description" aria-live="polite"></p>
             <div class="relief-optimization" hidden>
-              <label for="relief-optimization">Displacement optimization</label>
-              <select id="relief-optimization" title="Compare the original ray search, early height bounds, and reuse of nearby granule centers.">
-                <option value="0">Reference</option>
-                <option value="1">Height bounds</option>
-                <option value="2">Bounds + center cache</option>
+              <label for="relief-optimization">Displacement performance</label>
+              <select id="relief-optimization" title="Compare how much work each option does to find the visible surface.">
+                <option value="0">Full search</option>
+                <option value="1">Skip empty space</option>
+                <option value="2">Skip + reuse granule centers</option>
               </select>
             </div>
-            <button id="relief-closeup" type="button">Pause &amp; frame close-up</button>
+            <button id="relief-closeup" type="button" title="Pause playback and frame a tilted 100× close-up">Inspect granules</button>
           </section>
           <div id="sliders"></div>
           <div id="layer-preview-controls" class="layer-actions" aria-label="Preview layer visibility" role="group">
