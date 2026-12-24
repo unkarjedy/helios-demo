@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-C0Dm-kDa.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C_KFmCDu.css">
+    <script type="module" crossorigin src="./assets/index-C7Q5MGGp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-SzJ5oFkT.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -34,6 +34,7 @@
       <label for="startup">Loading Helios…</label>
       <progress id="startup" max="4"></progress>
     </div>
+    <button id="intro-skip" type="button" aria-label="Skip introductory flight" hidden></button>
     <main hidden>
       <svg id="flight-trace" class="flight-path" aria-hidden="true" hidden>
         <path class="ahead"/><path class="flown"/><path class="nodes"/>
@@ -203,6 +204,7 @@
             <div id="bridge-settings" hidden></div>
           </section>
           <div id="sliders"></div>
+          <button id="intro-replay" type="button">Play intro on next reload</button>
         </div>
       </aside>
       <dialog id="quality-overview" aria-labelledby="quality-overview-title">
