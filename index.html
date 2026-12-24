@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-WMld3Dix.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CFC4R8oD.css">
+    <script type="module" crossorigin src="./assets/index-BZE7L_TQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9__m3gs.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -417,6 +417,8 @@
           <dd id="qualityLabel"></dd>
           <dt>Resolution</dt>
           <dd id="pixels"></dd>
+          <dt title="How often the browser runs animation callbacks, even when the paused image is reused.">Browser ticks</dt>
+          <dd id="browser-rate">–</dd>
           <dt>Frame time</dt>
           <dd id="average"></dd>
           <dt>95th percentile</dt>
@@ -521,7 +523,7 @@
       </div>
       <div id="utility-controls" class="control-reveal" role="group" aria-label="Viewer utilities">
         <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing (Esc to close)">
-          <i></i><span id="fps">–</span> FPS
+          <i aria-hidden="true"></i><span id="fps">– FPS</span>
         </button>
         <button id="camera-debug" type="button" title="Camera debug view" aria-pressed="false"></button>
         <button id="full" title="Full screen (F)"></button>
