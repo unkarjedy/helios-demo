@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-C7Q5MGGp.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-SzJ5oFkT.css">
+    <script type="module" crossorigin src="./assets/index-WMld3Dix.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CFC4R8oD.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -55,11 +55,14 @@
       </svg>
       <header id="viewer-header">
         <div id="helios-navigation" class="brand control-reveal">
-          <button id="helios-sections" type="button" aria-label="Helios sections" aria-expanded="false" aria-controls="helios-sections-list">
+          <a id="helios-home" href="./" data-helios-page="viewer" aria-label="Helios home">
             <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%20stroke='%23ffb65b'%20stroke-linecap='round'%20stroke-width='1.8'%3e%3ccircle%20cx='20'%20cy='20'%20r='10'/%3e%3ccircle%20cx='20'%20cy='20'%20r='15.5'%20stroke-dasharray='0.55%204.32'%20stroke-width='2.6'/%3e%3cpath%20d='M20%201v5m0%2028v5M1%2020h5m28%200h5'/%3e%3cpath%20d='M14%2020a6%206%200%200%201%206-6'%20stroke-width='1.5'/%3e%3c/svg%3e" alt="" /><span class="wordmark">HELIOS</span>
-            <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+          </a>
+          <button id="helios-sections" type="button" aria-label="Helios sections" aria-expanded="false" aria-controls="helios-sections-list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>
           </button>
           <div id="helios-sections-list" role="navigation" aria-label="Helios sections" hidden>
+            <a href="./" data-helios-page="viewer">Home</a>
             <a href="?page=atlas" data-helios-page="atlas">Solar Atlas</a>
           </div>
         </div>
@@ -165,24 +168,46 @@
           </div>
           <small role="status" id="notice"></small>
           <input type="file" hidden id="file" accept=".json" />
-          <section id="surface-relief" aria-labelledby="surface-relief-title">
-            <div class="study-heading">
-              <h3 id="surface-relief-title">Granule depth</h3>
+          <div id="granulation-settings" class="photosphere-subsection">
+            <details open>
+              <summary>Granulation</summary>
+              <small id="layer-status-granulation" hidden></small>
+              <section id="surface-relief" aria-labelledby="surface-relief-title">
+                <div class="relief-mode-row">
+                  <span id="surface-relief-title">Granule depth</span>
+                  <div class="relief-modes" role="group" aria-labelledby="surface-relief-title">
+                    <button type="button" data-relief-mode="0" aria-pressed="false">Flat</button>
+                    <button type="button" data-relief-mode="1" aria-pressed="true">Bump shading</button>
+                    <button type="button" data-relief-mode="2" aria-pressed="false">Displaced</button>
+                  </div>
+                </div>
+              </section>
+            </details>
+            <div class="study-heading photosphere-subsection-actions">
               <button id="relief-closeup" type="button" aria-label="Inspect granules"
                 title="Inspect granules · Pause playback and frame a tilted 100× close-up">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
               </button>
+              <label for="layer-granulation" hidden>Granulation</label>
+              <input type="checkbox" id="layer-granulation" class="toggle-switch" role="switch"
+                aria-label="Granulation" aria-describedby="layer-status-granulation">
             </div>
-            <div class="relief-modes" role="group" aria-label="Granule depth mode">
-              <button type="button" data-relief-mode="0" aria-pressed="false">Flat</button>
-              <button type="button" data-relief-mode="1" aria-pressed="true">Bump shading</button>
-              <button type="button" data-relief-mode="2" aria-pressed="false">Displaced</button>
-            </div>
-            <p id="relief-description" aria-live="polite"></p>
-          </section>
-          <section id="sunspot-study" aria-labelledby="sunspot-study-title">
-            <div class="study-heading">
-              <h3 id="sunspot-study-title">Sunspot study</h3>
+          </div>
+          <div id="sunspot-study" class="photosphere-subsection">
+            <details open>
+              <summary>Sunspots</summary>
+              <button type="button" id="spot-tuning" aria-expanded="false" aria-controls="spot-advanced">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                Advanced tuning
+              </button>
+              <div id="spot-advanced" hidden></div>
+              <button type="button" id="bridge-tuning" aria-expanded="false" aria-controls="bridge-settings">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                Light bridges &amp; umbral dots
+              </button>
+              <div id="bridge-settings" hidden></div>
+            </details>
+            <div class="study-heading photosphere-subsection-actions">
               <button id="sunspot-closeup" type="button" aria-label="Inspect sunspot"
                 title="Inspect sunspot · Pause playback and frame the group or a single spot at 13×">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
@@ -192,17 +217,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="m3 17 5-4 3 2 5-5 5 5"/></svg>
               </a>
             </div>
-            <button type="button" id="spot-tuning" aria-expanded="false" aria-controls="spot-advanced">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-              Advanced tuning
-            </button>
-            <div id="spot-advanced" hidden></div>
-            <button type="button" id="bridge-tuning" aria-expanded="false" aria-controls="bridge-settings">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-              Light bridges &amp; umbral dots
-            </button>
-            <div id="bridge-settings" hidden></div>
-          </section>
+          </div>
           <div id="sliders"></div>
           <button id="intro-replay" type="button">Play intro on next reload</button>
         </div>
@@ -379,7 +394,7 @@
           <ul id="learn-topics" aria-label="Solar concepts"></ul>
           <article id="learn-info" aria-labelledby="learn-name" hidden>
             <h3 id="learn-name" tabindex="-1"></h3>
-            <p id="learn-note" hidden></p>
+            <div id="learn-sunspot-parts" role="group" aria-label="Sunspot anatomy" hidden></div>
             <figure id="learn-preview">
               <div class="learn-preview-image"><img width="520" height="260" loading="lazy" decoding="async" alt="" /></div>
               <figcaption>
@@ -387,6 +402,7 @@
                 <span id="learn-preview-license" hidden> · <a target="_blank" rel="noopener noreferrer">CC&nbsp;BY&nbsp;4.0</a></span>
               </figcaption>
             </figure>
+            <p id="learn-note" hidden></p>
             <p id="learn-description"></p>
             <a id="learn-source" data-helios-page="atlas">Read in Solar Atlas</a>
           </article>
