@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-BpldSlXd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B9__m3gs.css">
+    <script type="module" crossorigin src="./assets/index-Ct3lAS9S.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dz6n0Zy6.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -33,6 +33,16 @@
     <div id="status" role="status">
       <label for="startup">Loading Helios…</label>
       <progress id="startup" max="4"></progress>
+      <section id="error" aria-labelledby="error-title" hidden>
+        <h1 id="error-title" tabindex="-1"></h1>
+        <p id="error-summary"></p>
+        <ol id="error-steps"></ol>
+        <div class="error-actions">
+          <button id="error-reload" type="button">Reload</button>
+          <a href="./" data-helios-page="atlas">Open Solar Atlas</a>
+        </div>
+        <p id="error-details"></p>
+      </section>
     </div>
     <button id="intro-skip" type="button" aria-label="Skip introductory flight" hidden></button>
     <main hidden>
