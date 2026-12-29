@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-Dd7tZGr2.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-F6JwUDl0.css">
+    <script type="module" crossorigin src="./assets/index-CEX9pmO2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cue0W3dZ.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -64,6 +64,7 @@
         <circle class="learn-example" r="4" hidden />
         <circle class="learn-example" r="4" hidden />
       </svg>
+      <div id="planet-labels"></div>
       <header id="viewer-header">
         <div id="helios-navigation" class="brand control-reveal">
           <a id="helios-home" href="./" data-helios-page="viewer" aria-label="Helios home">
@@ -77,6 +78,7 @@
             <a href="?page=atlas" data-helios-page="atlas">Solar Atlas</a>
           </div>
         </div>
+        <output id="viewed-body" class="control-reveal" aria-label="In view" hidden></output>
         <div class="actions control-reveal">
           <div class="appearance-tools">
             <div id="look-picker" class="picker">
@@ -94,12 +96,10 @@
               </button>
               <div id="look-options" class="picker-popup" inert>
                 <div class="picker-options" role="group" aria-label="Solar looks">
-                  <button id="look-cinematic" type="button" aria-pressed="false">Cinematic</button>
                   <button id="look-natural" type="button" aria-pressed="true">Neutral</button>
-                  <button id="look-quiet" type="button" aria-pressed="false">Quiet Sun</button>
                   <button id="look-physical" type="button" aria-pressed="false" aria-describedby="physical-look-description"
-                    title="Uses Neutral’s appearance and observation-based solar rotation and wind speeds.">Physical</button>
-                  <span id="physical-look-description" hidden>Uses Neutral’s appearance and observation-based solar rotation and wind speeds. Granulation and sunspot penumbra use the same observation-based speeds as the other looks.</span>
+                    title="Neutral’s appearance with speeds taken from observations of the Sun.">Physical</button>
+                  <span id="physical-look-description" hidden>Uses Neutral’s appearance. Filament flows, coronal rain, rotation, solar wind, granulation and sunspot penumbra move at observed speeds. Arches and atmosphere have no calibrated reference.</span>
                   <div id="saved-looks" role="group" aria-label="Saved looks" hidden></div>
                 </div>
               </div>
@@ -162,7 +162,7 @@
             </div>
             <div id="granulation-aa-row" class="layer-row">
               <input type="checkbox" id="granulation-aa" class="toggle-switch" aria-describedby="setting-help-granulation-aa" checked />
-              <div class="layer-title"><label for="granulation-aa">Granulation anti-aliasing</label></div>
+              <div class="layer-title"><label for="granulation-aa">Surface anti-aliasing</label></div>
             </div>
             <div class="setting-item relief-optimization">
               <div class="setting-title"><label for="quality-depth">Granule depth</label></div>
@@ -196,7 +196,7 @@
             </details>
             <div class="study-heading photosphere-subsection-actions">
               <button id="relief-closeup" type="button" aria-label="Inspect granules"
-                title="Inspect granules · Pause playback and frame a tilted 100× close-up">
+                title="Inspect granules · Pause playback and frame a tilted close-up from 24,000 km">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
               </button>
               <label for="layer-granulation" hidden>Granulation</label>
@@ -211,16 +211,17 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
                 Advanced tuning
               </button>
-              <div id="spot-advanced" hidden></div>
-              <button type="button" id="bridge-tuning" aria-expanded="false" aria-controls="bridge-settings">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                Light bridges &amp; umbral dots
-              </button>
-              <div id="bridge-settings" hidden></div>
+              <div id="spot-advanced" hidden>
+                <button type="button" id="bridge-tuning" aria-expanded="false" aria-controls="bridge-settings">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                  Light bridges &amp; umbral dots
+                </button>
+                <div id="bridge-settings" hidden></div>
+              </div>
             </details>
             <div class="study-heading photosphere-subsection-actions">
               <button id="sunspot-closeup" type="button" aria-label="Inspect sunspot"
-                title="Inspect sunspot · Pause playback and frame the group or a single spot at 13×">
+                title="Inspect sunspot · Pause playback and frame the group or a single spot from 185,000 km">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
               </button>
               <a href="?page=atlas#sunspots" data-helios-page="atlas"
@@ -230,7 +231,6 @@
             </div>
           </div>
           <div id="sliders"></div>
-          <button id="intro-replay" type="button">Play intro on next reload</button>
         </div>
       </aside>
       <dialog id="quality-overview" aria-labelledby="quality-overview-title">
@@ -262,7 +262,7 @@
             </div>
             <div class="layer-row">
               <input type="checkbox" class="toggle-switch" id="overview-granulation-aa" data-quality-field="granulation-aa" />
-              <div class="layer-title"><label for="overview-granulation-aa">Granulation anti-aliasing</label></div>
+              <div class="layer-title"><label for="overview-granulation-aa">Surface anti-aliasing</label></div>
             </div>
             <div class="setting-range inline-setting-range">
               <div class="setting-title"><label for="overview-relief-start">Depth fade-in</label></div>
@@ -290,7 +290,7 @@
                   <th scope="col">Atmosphere<small>Wisps / jets / corona</small></th>
                   <th scope="col">Plasma volume<small>Steps per cloud ray</small></th>
                   <th scope="col">Secondary strands<small id="quality-density-label"></small></th>
-                  <th scope="col">Rain and ejecta<small>Brightness multiplier</small></th>
+                  <th scope="col">Coronal rain<small>Brightness multiplier</small></th>
                 </tr>
               </thead>
               <tbody id="quality-preset-rows"></tbody>
@@ -305,14 +305,15 @@
               <tr><th scope="row">Granulation</th><td>Finer pixels reveal granules at wider camera views. In deep close-ups, the same cell search runs at every quality. The main difference is sharpness.</td></tr>
               <tr><th scope="row">Surface and sky</th><td>The same sunspots, currents, stars, dust, and nebulae are sampled on grids of different sizes. A lower resolution can soften fine details.</td></tr>
               <tr><th scope="row">Atmosphere</th><td>The values above are the sample limits for each side of a ray on one solar grid axis. Shorter paths can use fewer samples. Adaptive quality keeps these limits steady. A smaller render buffer can still soften fine details.</td></tr>
-              <tr><th scope="row">Arches and particles</th><td>Arch paths and particle trajectories use the same calculation. The renderer uses pixel size when choosing how wide to draw thin ribbons and particles.</td></tr>
+              <tr><th scope="row">Arches, rain and wind</th><td>Arch paths and particle trajectories use the same calculation. The renderer uses pixel size when choosing how wide to draw thin ribbons and particles.</td></tr>
+              <tr><th scope="row">Solar filaments</th><td>Higher presets draw them with more pixels and finer steps, which shows more of the threads.</td></tr>
               <tr><th scope="row">Plasma glow and volume</th><td id="quality-plasma-buffer"></td></tr>
               <tr><th scope="row">Exposure and motion</th><td>Exposure, warmth, eruption rate, and animation speed follow their own Appearance controls.</td></tr>
             </tbody>
           </table>
-          <p>The strand cutoff sets which secondary strands fade or disappear as Strand density changes. The rain and ejecta multiplier affects how much light each particle emits.</p>
+          <p>The strand cutoff sets which secondary strands fade or disappear as Strand density changes. The rain multiplier affects how much light each droplet emits.</p>
           <h3>Surface performance</h3>
-          <p>Granulation anti-aliasing smooths fine cell boundaries. Depth fade-in delays granule relief until the start of the selected zoom range and eases it in through the end. In Displaced mode, Skip empty space avoids sampling where the ray is outside the possible relief height. These controls apply independently of the quality preset.</p>
+          <p>Surface anti-aliasing smooths fine cell boundaries and fades surface texture smaller than a pixel. Depth fade-in delays granule relief until the start of the selected zoom range and eases it in through the end. In Displaced mode, Skip empty space avoids sampling where the ray is outside the possible relief height. These controls apply independently of the quality preset.</p>
           <h3>How quality adapts</h3>
           <p id="quality-adaptation"></p>
           <p id="quality-custom"></p>
@@ -327,6 +328,8 @@
             <dd>Tab</dd>
             <dt>Zoom / fly</dt>
             <dd>Scroll,<br>or pinch,<br>or + / −</dd>
+            <dt>Go to a planet</dt>
+            <dd>Zoom out and select its name</dd>
             <dt>Focus region</dt>
             <dd>Double-click</dd>
             <dt>Reset view</dt>
@@ -349,9 +352,9 @@
             <dt>Strafe in Globe or Free flight</dt>
             <dd>Right drag</dd>
             <dt>Orbit a point in flight</dt>
-            <dd>⌘ + drag,<br>or Alt + drag</dd>
+            <dd>Double-click + drag,<br>or Shift / ⌘ / Alt + drag</dd>
             <dt>Tilt and turn in Globe</dt>
-            <dd>Option (Alt) + drag,<br>or ⌘ + drag,<br>or middle drag</dd>
+            <dd>Double-click + drag,<br>or Shift / ⌘ / Alt + drag,<br>or middle drag</dd>
           </dl>
         </section>
         <section>
@@ -359,10 +362,12 @@
           <dl>
             <dt>Pause time</dt>
             <dd>Space</dd>
+            <dt>Scrub paused time</dt>
+            <dd>Slider above the dock</dd>
             <dt>Rotate Sun</dt>
             <dd>O</dd>
             <dt>Charge eruption</dt>
-            <dd>Shift + hold click</dd>
+            <dd>Ctrl + hold click</dd>
             <dt>Cancel charge</dt>
             <dd>Esc</dd>
             <dt>Toggle filaments, glow, volume</dt>
@@ -405,7 +410,8 @@
           <ul id="learn-topics" aria-label="Solar concepts"></ul>
           <article id="learn-info" aria-labelledby="learn-name" hidden>
             <h3 id="learn-name" tabindex="-1"></h3>
-            <div id="learn-sunspot-parts" role="group" aria-label="Sunspot anatomy" hidden></div>
+            <div id="learn-parts"></div>
+            <dl id="learn-relations" hidden></dl>
             <figure id="learn-preview">
               <div class="learn-preview-image"><img width="520" height="260" loading="lazy" decoding="async" alt="" /></div>
               <figcaption>
@@ -436,6 +442,23 @@
           <dd id="p95"></dd>
         </dl>
       </aside>
+      <div id="debug-panel" class="control-reveal" role="group" aria-label="Debug view" hidden>
+        <div role="group" aria-label="Sphere">
+          <button id="debug-sun" type="button" title="Show the rendered Sun">Sun</button>
+          <button id="debug-globe" type="button" title="Show a plain checkerboard globe instead of the Sun">Globe</button>
+        </div>
+        <b></b>
+        <button id="debug-axes" type="button" title="Show the world axes">Axes<i>X</i><i>Y</i><i>Z</i></button>
+        <button id="debug-orbits" type="button" title="Show the real orbits of the planets. Zoom out to see them.">Orbits</button>
+        <button id="debug-regions" type="button" title="Show each active region: its spot, the direction of its large arches and the local vertical. Teal is quiet, orange is erupting.">Regions</button>
+        <b></b>
+        <div role="group" aria-label="Arches">
+          <span>Arches</span>
+          <button id="debug-arches" type="button" title="Show the rendered arches with their rain and filaments">Plasma</button>
+          <button id="debug-volumes" type="button" title="Show a tube around each bundle of strands. Large bundles are blue, medium green and small violet. Turn Plasma off for solid tubes.">Volumes</button>
+          <button id="debug-filament" type="button" title="Show the shape behind filaments: axis, threads, body, feet, and the line between the ends with the height">Filament</button>
+        </div>
+      </div>
       <div id="charge" hidden><span></span><progress max="1" value="0"></progress></div>
       <div id="flight-controls" class="control-reveal" role="group" aria-label="Cinematic flights">
         <button id="flight-play" type="button" aria-label="Play flight">
@@ -453,9 +476,10 @@
         <div id="flight-menu" class="picker-options" popover>
           <strong>Cinematic flights</strong>
           <div id="flight-routes"></div>
-          <label><input type="checkbox" id="flight-debug"> Flight debug</label>
+          <label><input type="checkbox" id="flight-debug"> Camera debug view</label>
           <small>Select a route, then press Play. Drag or scroll the slider to seek.</small>
           <small>Space to pause or resume · Esc to stop</small>
+          <button id="intro-replay" type="button">Play intro on next reload</button>
         </div>
         <div id="flight-inspector" hidden>
           <div class="flight-map-heading">
@@ -490,6 +514,10 @@
         </div>
       </div>
       <div id="bottom-controls">
+        <div id="time-scrubber" class="control-reveal" role="group" aria-label="Scrub time" hidden>
+          <input id="time-seek" type="range" step="0.01" value="0" aria-label="Seconds from the pause" title="Drag or scroll to move up to 90 seconds back or ahead. Playback continues from the selected moment.">
+          <button id="time-offset" type="button" title="Return to the paused moment">0.0 s</button>
+        </div>
         <nav id="viewer-controls" class="control-reveal" aria-label="Solar viewer">
           <div class="navigation-controls">
             <div id="camera-picker" class="picker picker-up">
@@ -519,29 +547,28 @@
           </div>
           <div id="playback-controls" role="group" aria-label="Simulation and zoom">
             <button id="pause" title="Pause time (Space)"></button>
-            <button id="rotate-sun" title="Rotate Sun (O)" aria-pressed="true"></button>
+            <button id="rotate-sun" title="Rotate Sun (O)" aria-pressed="false"></button>
             <b></b>
             <button id="out" title="Zoom out (−)"></button>
-            <output id="level">1.0×</output>
+            <output id="level">2.4M km</output>
             <button id="in" title="Zoom in (+ or =)"></button>
             <b></b>
-            <button id="erupt" title="Trigger an eruption. Shift + hold on the Sun to charge one."></button>
+            <button id="erupt" title="Trigger an eruption. Ctrl + hold on the Sun to charge one."></button>
           </div>
         </nav>
       </div>
-      <div id="camera-debug-axes" aria-label="World axes" hidden>
-        <span>X</span><span>Y</span><span>Z</span>
-      </div>
       <div id="utility-controls" class="control-reveal" role="group" aria-label="Viewer utilities">
-        <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing (Esc to close)">
+        <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing (Esc to close). While paused, double-click to keep rendering or go idle.">
           <i aria-hidden="true"></i><span id="fps">– FPS</span>
         </button>
-        <button id="camera-debug" type="button" title="Camera debug view" aria-pressed="false"></button>
+        <button id="debug-view" type="button" title="Debug view" aria-controls="debug-panel" aria-expanded="false"></button>
+        <button id="detail-view" type="button" title="Optimization details" aria-controls="detail-panel" aria-expanded="false"></button>
         <button id="full" title="Full screen (F)"></button>
         <button id="defaults" title="Reset all settings"></button>
         <button id="hide-ui" type="button" title="Hide controls (H)" aria-keyshortcuts="H"></button>
         <button id="show-ui" type="button" title="Show controls (H or Esc)" aria-keyshortcuts="H Escape" hidden></button>
         <button id="guide" aria-controls="help" aria-expanded="false" title="Controls (?)"></button>
+        <div id="detail-panel" role="group" aria-label="Optimization details" hidden></div>
       </div>
     </main>
     <section id="helios-subpage" aria-labelledby="helios-page-title" hidden>
