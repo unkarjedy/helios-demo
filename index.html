@@ -6,8 +6,37 @@
     <meta name="theme-color" content="#050405" />
     <title>Helios · Sun3dDemo</title>
     <link rel="icon" href="./assets/mark-sKHg9tCy.svg" />
-    <script type="module" crossorigin src="./assets/index-CEX9pmO2.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cue0W3dZ.css">
+    <!-- Inline, so the loading screen looks the same from the first paint. -->
+    <style>html,#status{background:#050405}#loading{color:#fff9f2;text-align:start;width:min(320px,100%);font:13px/1.5 system-ui,sans-serif}#loading .loading-title{color:#ffcb8f;letter-spacing:.32em;text-align:center;margin:0 0 14px;font-size:18px}#loading label{text-align:center;margin-bottom:8px;display:block}#startup{accent-color:#ffb865;width:100%;height:6px;display:block}#loading ol{color:#fff9f266;margin:16px 0 0;padding:0;list-style:none}#loading li{grid-template-columns:18px 1fr auto;align-items:center;gap:6px;min-height:21px;display:grid}#loading li:before{content:"";background:currentColor;border-radius:50%;justify-self:center;width:4px;height:4px}#loading li[data-state=active]{color:#fff9f2}#loading li[data-state=active]:before{background:0 0;border:2px solid #ffb86540;border-top-color:#ffb865;width:9px;height:9px;animation:.8s linear infinite loading-spin}#loading li[data-state=done]{color:#fff9f2a6}#loading li[data-state=done]:before{content:"✓";color:#ffb865;background:0 0;width:auto;height:auto}#loading small{font-variant-numeric:tabular-nums;opacity:.7;font-size:11px}@keyframes loading-spin{to{transform:rotate(1turn)}}</style>
+    <script type="module">
+// Runs inline in the built page. It downloads the app while the loading screen shows how far it is.
+const url = "./assets/index-uk5r8qYG.js", size = 1385837
+const row = document.querySelector('[data-step="app"]')
+const bar = document.getElementById('startup')
+const megabytes = bytes => (bytes / 1e6).toFixed(1) + ' MB'
+try {
+  const response = await fetch(url)
+  if (response.ok && response.body) {
+    const reader = response.body.getReader()
+    let loaded = 0
+    for (let part = await reader.read(); !part.done; part = await reader.read()) {
+      loaded += part.value.length
+      const fraction = Math.min(1, loaded / size)
+      row.dataset.fraction = String(fraction)
+      row.querySelector('small').textContent = `${megabytes(loaded)} of ${megabytes(size)}`
+      // The app is about a fifth of the whole wait. startup-progress.ts takes over from here.
+      bar.value = Math.floor(19 * fraction)
+    }
+    row.querySelector('small').textContent = megabytes(loaded)
+  }
+  // The browser takes it from its cache.
+  await import(url)
+} catch (error) {
+  console.error(error)
+  document.querySelector('#status label').textContent = 'Helios could not load. Check the connection and reload the page.'
+}
+</script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BuNTfJF8.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -31,8 +60,25 @@
     ></canvas>
     <div id="globe-pivot" aria-hidden="true" hidden></div>
     <div id="status" role="status">
-      <label for="startup">Loading Helios…</label>
-      <progress id="startup" max="4"></progress>
+      <div id="loading">
+        <p class="loading-title">HELIOS</p>
+        <label for="startup">Download Helios…</label>
+        <progress id="startup" max="100" value="0"></progress>
+        <ol>
+          <li data-step="app" data-weight="20" data-state="active"><span>Download Helios</span><small></small></li>
+          <li data-step="gpu" data-weight="4"><span>Start WebGPU</span><small></small></li>
+          <li data-step="scene" data-weight="8"><span>Build the scene</span><small></small></li>
+          <li data-step="stars" data-weight="1"><span>Download the stars</span><small></small></li>
+          <li data-step="rays" data-weight="14"><span>Download the sun rays</span><small></small></li>
+          <li data-step="reflections" data-weight="8"><span>Download the reflections</span><small></small></li>
+          <li data-step="dirt" data-weight="1"><span>Download the lens dirt</span><small></small></li>
+          <li data-step="surface" data-weight="24"><span>Compile the surface shaders</span><small></small></li>
+          <li data-step="eruptions" data-weight="8"><span>Compile flares and filaments</span><small></small></li>
+          <li data-step="plasma" data-weight="6"><span>Compile loops, rain and wind</span><small></small></li>
+          <li data-step="sky" data-weight="3"><span>Compile the sky and planets</span><small></small></li>
+          <li data-step="lens" data-weight="6"><span>Compile the camera lens</span><small></small></li>
+        </ol>
+      </div>
       <section id="error" aria-labelledby="error-title" hidden>
         <div id="error-backdrop" aria-hidden="true"><div></div></div>
         <h1 id="error-title" tabindex="-1"></h1>
