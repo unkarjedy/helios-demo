@@ -10,7 +10,7 @@
     <style>html,#status{background:#050405}#loading{color:#fff9f2;text-align:start;width:min(320px,100%);font:13px/1.5 system-ui,sans-serif}#loading .loading-title{color:#ffcb8f;letter-spacing:.32em;text-align:center;margin:0 0 14px;font-size:18px}#loading label{text-align:center;margin-bottom:8px;display:block}#startup{accent-color:#ffb865;width:100%;height:6px;display:block}#loading ol{color:#fff9f266;margin:16px 0 0;padding:0;list-style:none}#loading li{grid-template-columns:18px 1fr auto;align-items:center;gap:6px;min-height:21px;display:grid}#loading li:before{content:"";background:currentColor;border-radius:50%;justify-self:center;width:4px;height:4px}#loading li[data-state=active]{color:#fff9f2}#loading li[data-state=active]:before{background:0 0;border:2px solid #ffb86540;border-top-color:#ffb865;width:9px;height:9px;animation:.8s linear infinite loading-spin}#loading li[data-state=done]{color:#fff9f2a6}#loading li[data-state=done]:before{content:"✓";color:#ffb865;background:0 0;width:auto;height:auto}#loading small{font-variant-numeric:tabular-nums;opacity:.7;font-size:11px}@keyframes loading-spin{to{transform:rotate(1turn)}}</style>
     <script type="module">
 // Runs inline in the built page. It downloads the app while the loading screen shows how far it is.
-const url = "./assets/index-BdtMHHLO.js", size = 1395372
+const url = "./assets/index-Dp3hIwUn.js", size = 1395607
 const row = document.querySelector('[data-step="app"]')
 const bar = document.getElementById('startup')
 const megabytes = bytes => (bytes / 1e6).toFixed(1) + ' MB'
@@ -36,7 +36,7 @@ try {
   document.querySelector('#status label').textContent = 'Helios could not load. Check the connection and reload the page.'
 }
 </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BI4RUf7R.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CgArhWze.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -522,114 +522,116 @@ try {
         </div>
       </div>
       <div id="charge" hidden><span></span><progress max="1" value="0"></progress></div>
-      <div id="flight-controls" class="control-reveal" role="group" aria-label="Cinematic flights">
-        <button id="flight-play" type="button" aria-label="Play flight">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 19 12 7 19Z"/></svg>
-        </button>
-        <button id="flight-stop" type="button" title="Stop flight (Esc)" aria-label="Stop flight" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>
-        </button>
-        <button id="flight-choose" class="picker-toggle" type="button" popovertarget="flight-menu" aria-label="Choose cinematic flight" title="Choose cinematic flight">
-          <span id="flight-title"></span>
-          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 6 5-5 5 5"/></svg>
-        </button>
-        <span id="flight-time" aria-hidden="true" hidden></span>
-        <input id="flight-seek" type="range" min="0" step="0.01" value="0" aria-label="Flight position" hidden>
-        <div id="flight-menu" class="picker-options" popover>
-          <strong>Cinematic flights</strong>
-          <div id="flight-routes"></div>
-          <label><input type="checkbox" id="flight-debug"> Camera debug view</label>
-          <small>Select a route, then press Play. Drag or scroll the slider to seek.</small>
-          <small>Space to pause or resume · Esc to stop</small>
-          <button id="intro-replay" type="button">Play intro on next reload</button>
-        </div>
-        <div id="flight-inspector" hidden>
-          <div class="flight-map-heading">
-            <button id="flight-collapse" type="button" aria-controls="flight-details" aria-expanded="true">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>Camera path
-            </button>
-            <div role="group" aria-label="Main view">
-              <button id="flight-ride" type="button" aria-pressed="true" title="Ride with the flight camera">Ride</button>
-              <button id="flight-outside" type="button" aria-pressed="false" title="Watch the moving camera from your own viewpoint">Outside</button>
-            </div>
+      <div id="bottom-bars">
+        <div id="flight-controls" class="control-reveal" role="group" aria-label="Cinematic flights">
+          <button id="flight-play" type="button" aria-label="Play flight">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 19 12 7 19Z"/></svg>
+          </button>
+          <button id="flight-stop" type="button" title="Stop flight (Esc)" aria-label="Stop flight" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>
+          </button>
+          <button id="flight-choose" class="picker-toggle" type="button" popovertarget="flight-menu" aria-label="Choose cinematic flight" title="Choose cinematic flight">
+            <span id="flight-title"></span>
+            <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 6 5-5 5 5"/></svg>
+          </button>
+          <span id="flight-time" aria-hidden="true" hidden></span>
+          <input id="flight-seek" type="range" min="0" step="0.01" value="0" aria-label="Flight position" hidden>
+          <div id="flight-menu" class="picker-options" popover>
+            <strong>Cinematic flights</strong>
+            <div id="flight-routes"></div>
+            <label><input type="checkbox" id="flight-debug"> Camera debug view</label>
+            <small>Select a route, then press Play. Drag or scroll the slider to seek.</small>
+            <small>Space to pause or resume · Esc to stop</small>
+            <button id="intro-replay" type="button">Play intro on next reload</button>
           </div>
-          <div id="flight-details">
-            <svg id="flight-map" class="flight-path" viewBox="0 0 300 174" role="img" aria-label="3D camera path. Drag to orbit.">
-              <defs>
-                <radialGradient id="flight-sphere" cx="35%" cy="28%" r="75%">
-                  <stop stop-color="#7b4928"/><stop offset="1" stop-color="#251912"/>
-                </radialGradient>
-              </defs>
-              <circle id="flight-sun" fill="url(#flight-sphere)" stroke="#df935b"/>
-              <path id="flight-grid" stroke="#ffc08355" stroke-width=".8"/>
-              <path class="far"/><path class="ahead"/><path class="flown"/><path class="nodes"/>
-              <path id="flight-frustum" stroke="#fff" stroke-width="1.4" fill="#ffffff26"/>
-              <circle id="flight-eye" r="4" fill="white" stroke="#17141a" stroke-width="1.5"/>
-            </svg>
-            <div class="flight-map-key">
-              <span>Flown</span><span>Ahead</span>
-              <button id="flight-follow" type="button" aria-pressed="false" title="Center the inset on the flight camera">Track</button>
-              <button id="flight-fit" type="button" title="Reset the inset and fit the whole route">Fit</button>
-            </div>
-            <div id="flight-readout"></div>
-          </div>
-        </div>
-      </div>
-      <div id="bottom-controls">
-        <div id="time-scrubber" class="control-reveal" role="group" aria-label="Scrub time" hidden>
-          <input id="time-seek" type="range" step="0.01" value="0" aria-label="Seconds from the pause" title="Drag or scroll to move up to 90 seconds back or ahead. Playback continues from the selected moment.">
-          <button id="time-offset" type="button" title="Return to the paused moment">0.0 s</button>
-        </div>
-        <nav id="viewer-controls" class="control-reveal" aria-label="Solar viewer">
-          <div class="navigation-controls">
-            <div id="camera-picker" class="picker picker-up">
-              <button id="camera-trigger" class="picker-toggle" type="button" title="Switch camera (Tab). Double-click to reset the view." aria-expanded="false" aria-controls="camera-modes" aria-labelledby="camera-label camera-current">
-                <span id="camera-label" hidden>Navigation:</span>
-                <svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
-                  <rect x="2" y="6" width="14" height="12" rx="2" />
-                </svg>
-                <span id="camera-current">Globe</span>
-                <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+          <div id="flight-inspector" hidden>
+            <div class="flight-map-heading">
+              <button id="flight-collapse" type="button" aria-controls="flight-details" aria-expanded="true">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>Camera path
               </button>
-              <div id="camera-modes" class="picker-popup" inert>
-                <div class="picker-options" role="group" aria-label="Camera modes">
-                  <button id="camera-globe" type="button" aria-pressed="true" title="Drag the surface. With Option (Alt), Command, or the middle button, drag vertically to tilt and sideways to change heading around the marked point.">Globe</button>
-                  <button id="camera-flight" type="button" aria-pressed="false" title="Fly with WASD and Q/E">Free flight</button>
-                  <div class="camera-settings" role="group" aria-label="Camera settings">
-                    <label for="camera-inertia" title="Controls how far a Globe drag coasts and how long wheel zoom takes to settle.">Camera inertia</label>
-                    <output id="camera-inertia-value" for="camera-inertia"></output>
-                    <input id="camera-inertia" type="range" min="0" max="100" step="5" aria-describedby="camera-inertia-help">
-                    <span id="camera-inertia-help" hidden>Controls how far a Globe drag coasts and how long wheel zoom takes to settle. At zero both respond immediately.</span>
+              <div role="group" aria-label="Main view">
+                <button id="flight-ride" type="button" aria-pressed="true" title="Ride with the flight camera">Ride</button>
+                <button id="flight-outside" type="button" aria-pressed="false" title="Watch the moving camera from your own viewpoint">Outside</button>
+              </div>
+            </div>
+            <div id="flight-details">
+              <svg id="flight-map" class="flight-path" viewBox="0 0 300 174" role="img" aria-label="3D camera path. Drag to orbit.">
+                <defs>
+                  <radialGradient id="flight-sphere" cx="35%" cy="28%" r="75%">
+                    <stop stop-color="#7b4928"/><stop offset="1" stop-color="#251912"/>
+                  </radialGradient>
+                </defs>
+                <circle id="flight-sun" fill="url(#flight-sphere)" stroke="#df935b"/>
+                <path id="flight-grid" stroke="#ffc08355" stroke-width=".8"/>
+                <path class="far"/><path class="ahead"/><path class="flown"/><path class="nodes"/>
+                <path id="flight-frustum" stroke="#fff" stroke-width="1.4" fill="#ffffff26"/>
+                <circle id="flight-eye" r="4" fill="white" stroke="#17141a" stroke-width="1.5"/>
+              </svg>
+              <div class="flight-map-key">
+                <span>Flown</span><span>Ahead</span>
+                <button id="flight-follow" type="button" aria-pressed="false" title="Center the inset on the flight camera">Track</button>
+                <button id="flight-fit" type="button" title="Reset the inset and fit the whole route">Fit</button>
+              </div>
+              <div id="flight-readout"></div>
+            </div>
+          </div>
+        </div>
+        <div id="bottom-controls">
+          <div id="time-scrubber" class="control-reveal" role="group" aria-label="Scrub time" hidden>
+            <input id="time-seek" type="range" step="0.01" value="0" aria-label="Seconds from the pause" title="Drag or scroll to move up to 90 seconds back or ahead. Playback continues from the selected moment.">
+            <button id="time-offset" type="button" title="Return to the paused moment">0.0 s</button>
+          </div>
+          <nav id="viewer-controls" class="control-reveal" aria-label="Solar viewer">
+            <div class="navigation-controls">
+              <div id="camera-picker" class="picker picker-up">
+                <button id="camera-trigger" class="picker-toggle" type="button" title="Switch camera (Tab). Double-click to reset the view." aria-expanded="false" aria-controls="camera-modes" aria-labelledby="camera-label camera-current">
+                  <span id="camera-label" hidden>Navigation:</span>
+                  <svg class="picker-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+                    <rect x="2" y="6" width="14" height="12" rx="2" />
+                  </svg>
+                  <span id="camera-current">Globe</span>
+                  <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+                </button>
+                <div id="camera-modes" class="picker-popup" inert>
+                  <div class="picker-options" role="group" aria-label="Camera modes">
+                    <button id="camera-globe" type="button" aria-pressed="true" title="Drag the surface. With Option (Alt), Command, or the middle button, drag vertically to tilt and sideways to change heading around the marked point.">Globe</button>
+                    <button id="camera-flight" type="button" aria-pressed="false" title="Fly with WASD and Q/E">Free flight</button>
+                    <div class="camera-settings" role="group" aria-label="Camera settings">
+                      <label for="camera-inertia" title="Controls how far a Globe drag coasts and how long wheel zoom takes to settle.">Camera inertia</label>
+                      <output id="camera-inertia-value" for="camera-inertia"></output>
+                      <input id="camera-inertia" type="range" min="0" max="100" step="5" aria-describedby="camera-inertia-help">
+                      <span id="camera-inertia-help" hidden>Controls how far a Globe drag coasts and how long wheel zoom takes to settle. At zero both respond immediately.</span>
+                    </div>
                   </div>
                 </div>
               </div>
+              <button id="camera-home" type="button" title="Reset camera (Home or R)" aria-keyshortcuts="Home R"></button>
             </div>
-            <button id="camera-home" type="button" title="Reset camera (Home or R)" aria-keyshortcuts="Home R"></button>
-          </div>
-          <div id="playback-controls" role="group" aria-label="Simulation and zoom">
-            <button id="pause" title="Pause time (Space)"></button>
-            <button id="rotate-sun" title="Rotate Sun (O)" aria-pressed="false"></button>
-            <b></b>
-            <button id="out" title="Zoom out (−)"></button>
-            <output id="level">2.4M km</output>
-            <button id="in" title="Zoom in (+ or =)"></button>
-            <b></b>
-            <button id="erupt" title="Trigger an eruption. Ctrl + hold on the Sun to charge one."></button>
-          </div>
-        </nav>
-      </div>
-      <div id="utility-controls" class="control-reveal" role="group" aria-label="Viewer utilities">
-        <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing (Esc to close). While paused, double-click to keep rendering or go idle.">
-          <i aria-hidden="true"></i><span id="fps">– FPS</span>
-        </button>
-        <button id="debug-view" type="button" title="Debug view" aria-controls="debug-panel" aria-expanded="false"></button>
-        <button id="full" title="Full screen (F)"></button>
-        <button id="defaults" title="Reset all settings"></button>
-        <button id="hide-ui" type="button" title="Hide controls (H)" aria-keyshortcuts="H"></button>
-        <button id="show-ui" type="button" title="Show controls (H or Esc)" aria-keyshortcuts="H Escape" hidden></button>
-        <button id="guide" aria-controls="help" aria-expanded="false" title="Controls (?)"></button>
+            <div id="playback-controls" role="group" aria-label="Simulation and zoom">
+              <button id="pause" title="Pause time (Space)"></button>
+              <button id="rotate-sun" title="Rotate Sun (O)" aria-pressed="false"></button>
+              <b></b>
+              <button id="out" title="Zoom out (−)"></button>
+              <output id="level">2.4M km</output>
+              <button id="in" title="Zoom in (+ or =)"></button>
+              <b></b>
+              <button id="erupt" title="Trigger an eruption. Ctrl + hold on the Sun to charge one."></button>
+            </div>
+          </nav>
+        </div>
+        <div id="utility-controls" class="control-reveal" role="group" aria-label="Viewer utilities">
+          <button id="metrics" aria-controls="stats" aria-expanded="false" title="Frame timing (Esc to close). While paused, double-click to keep rendering or go idle.">
+            <i aria-hidden="true"></i><span id="fps">– FPS</span>
+          </button>
+          <button id="debug-view" type="button" title="Debug view" aria-controls="debug-panel" aria-expanded="false"></button>
+          <button id="full" title="Full screen (F)"></button>
+          <button id="defaults" title="Reset all settings"></button>
+          <button id="hide-ui" type="button" title="Hide controls (H)" aria-keyshortcuts="H"></button>
+          <button id="show-ui" type="button" title="Show controls (H or Esc)" aria-keyshortcuts="H Escape" hidden></button>
+          <button id="guide" aria-controls="help" aria-expanded="false" title="Controls (?)"></button>
 
+        </div>
       </div>
     </main>
     <section id="helios-subpage" aria-labelledby="helios-page-title" hidden>
