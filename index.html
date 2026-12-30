@@ -10,7 +10,7 @@
     <style>html,#status{background:#050405}#loading{color:#fff9f2;text-align:start;width:min(320px,100%);font:13px/1.5 system-ui,sans-serif}#loading .loading-title{color:#ffcb8f;letter-spacing:.32em;text-align:center;margin:0 0 14px;font-size:18px}#loading label{text-align:center;margin-bottom:8px;display:block}#startup{accent-color:#ffb865;width:100%;height:6px;display:block}#loading ol{color:#fff9f266;margin:16px 0 0;padding:0;list-style:none}#loading li{grid-template-columns:18px 1fr auto;align-items:center;gap:6px;min-height:21px;display:grid}#loading li:before{content:"";background:currentColor;border-radius:50%;justify-self:center;width:4px;height:4px}#loading li[data-state=active]{color:#fff9f2}#loading li[data-state=active]:before{background:0 0;border:2px solid #ffb86540;border-top-color:#ffb865;width:9px;height:9px;animation:.8s linear infinite loading-spin}#loading li[data-state=done]{color:#fff9f2a6}#loading li[data-state=done]:before{content:"✓";color:#ffb865;background:0 0;width:auto;height:auto}#loading small{font-variant-numeric:tabular-nums;opacity:.7;font-size:11px}@keyframes loading-spin{to{transform:rotate(1turn)}}</style>
     <script type="module">
 // Runs inline in the built page. It downloads the app while the loading screen shows how far it is.
-const url = "./assets/index-Cli_NPuW.js", size = 1385858
+const url = "./assets/index-CaXI2yM_.js", size = 1391962
 const row = document.querySelector('[data-step="app"]')
 const bar = document.getElementById('startup')
 const megabytes = bytes => (bytes / 1e6).toFixed(1) + ' MB'
@@ -36,7 +36,7 @@ try {
   document.querySelector('#status label').textContent = 'Helios could not load. Check the connection and reload the page.'
 }
 </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BuNTfJF8.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BMUjJa9P.css">
   </head>
   <!-- Palette and Video icons from Lucide (https://lucide.dev/), ISC License.
 
@@ -150,6 +150,7 @@ try {
                 </div>
               </div>
             </div>
+            <button id="performance" type="button" aria-controls="performance-settings" aria-expanded="false" title="Quality and performance"></button>
             <button id="adjust" aria-controls="settings" aria-expanded="false" title="Appearance"></button>
           </div>
           <button id="learn" aria-controls="learning" aria-expanded="false" title="Learn about the Sun (L)">Learn</button>
@@ -181,48 +182,6 @@ try {
             <div class="row"><button type="submit">Save</button><button id="cancel-save-look" type="button">Cancel</button></div>
           </form>
           <small role="status" id="save-look-notice"></small>
-          <div id="rendering-settings">
-            <div class="quality-row">
-              <span id="quality-label">Quality</span>
-              <div id="quality-picker" class="picker quality-picker">
-                <button id="quality" class="picker-toggle" type="button" aria-expanded="false"
-                  aria-controls="quality-options" aria-labelledby="quality-label quality-current">
-                  <span id="quality-current" data-quality-current></span>
-                  <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
-                </button>
-                <div id="quality-options" class="picker-popup" inert>
-                  <div class="picker-options" role="group" aria-label="Quality presets"></div>
-                </div>
-              </div>
-              <button id="quality-overview-open" type="button" aria-haspopup="dialog"
-                aria-controls="quality-overview" aria-label="Quality overview" title="Quality overview">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
-                  <path d="M3.5 10h17m-10 0v9.5m-7-4.75h17" />
-                </svg>
-              </button>
-            </div>
-            <div id="resolutionRow" class="setting-item setting-range" hidden>
-              <label for="scale">Render scale</label><output for="scale"></output>
-              <input type="range" id="scale">
-            </div>
-            <div id="granulation-aa-row" class="layer-row">
-              <input type="checkbox" id="granulation-aa" class="toggle-switch" aria-describedby="setting-help-granulation-aa" checked />
-              <div class="layer-title"><label for="granulation-aa">Surface anti-aliasing</label></div>
-            </div>
-            <div class="setting-item relief-optimization">
-              <div class="setting-title"><label for="quality-depth">Granule depth</label></div>
-              <select id="quality-depth"></select>
-            </div>
-            <div class="setting-item relief-optimization" hidden>
-              <div class="setting-title"><label for="relief-optimization">Displacement performance</label></div>
-              <select id="relief-optimization">
-                <option value="0">Full search</option>
-                <option value="1">Skip empty space</option>
-                <option value="2">Skip + reuse granule centers</option>
-              </select>
-            </div>
-          </div>
           <small role="status" id="notice"></small>
           <input type="file" hidden id="file" accept=".json" />
           <div id="granulation-settings" class="photosphere-subsection">
@@ -277,6 +236,64 @@ try {
             </div>
           </div>
           <div id="sliders"></div>
+        </div>
+      </aside>
+      <aside id="performance-settings" class="scroll-panel" hidden>
+        <h2>Quality and performance
+          <span class="panel-actions">
+            <button id="reset-quality" class="section-reset" type="button" aria-label="Reset Quality and performance" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a7 7 0 1 1 0 6M5 4v5h5"/></svg>
+            </button>
+          </span>
+        </h2>
+        <div id="performance-content" class="scroll-panel-body" role="region" aria-label="Quality and performance settings" tabindex="-1">
+          <div id="detail-panel" role="group" aria-label="Optimization details"></div>
+          <div id="rendering-settings">
+            <div class="quality-row">
+              <span id="quality-label">Quality</span>
+              <div id="quality-picker" class="picker quality-picker">
+                <button id="quality" class="picker-toggle" type="button" aria-expanded="false"
+                  aria-controls="quality-options" aria-labelledby="quality-label quality-current">
+                  <span id="quality-current" data-quality-current></span>
+                  <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+                </button>
+                <div id="quality-options" class="picker-popup" inert>
+                  <div class="picker-options" role="group" aria-label="Quality presets"></div>
+                </div>
+              </div>
+              <button id="quality-overview-open" type="button" aria-haspopup="dialog"
+                aria-controls="quality-overview" aria-label="Quality overview" title="Quality overview">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+                  <path d="M3.5 10h17m-10 0v9.5m-7-4.75h17" />
+                </svg>
+              </button>
+            </div>
+            <div id="resolutionRow" class="setting-item setting-range" hidden>
+              <label for="scale">Render scale</label><output for="scale"></output>
+              <input type="range" id="scale">
+            </div>
+            <div id="granulation-aa-row" class="layer-row">
+              <input type="checkbox" id="granulation-aa" class="toggle-switch" aria-describedby="setting-help-granulation-aa" checked />
+              <div class="layer-title"><label for="granulation-aa">Surface anti-aliasing</label></div>
+            </div>
+            <div class="setting-item relief-optimization">
+              <div class="setting-title"><label for="quality-depth">Granule depth</label></div>
+              <select id="quality-depth"></select>
+            </div>
+            <div class="setting-item relief-optimization" hidden>
+              <div class="setting-title"><label for="relief-optimization">Displacement performance</label></div>
+              <select id="relief-optimization">
+                <option value="0">Full search</option>
+                <option value="1">Skip empty space</option>
+                <option value="2">Skip + reuse granule centers</option>
+              </select>
+            </div>
+          </div>
+          <details id="optimizations" hidden>
+            <summary>Optimizations <span id="optimize-count"></span></summary>
+            <div id="optimize-panel" role="group" aria-label="Trial optimizations"></div>
+          </details>
         </div>
       </aside>
       <dialog id="quality-overview" aria-labelledby="quality-overview-title">
@@ -334,7 +351,6 @@ try {
                   <th scope="col">Example resolution<small>Starting size</small></th>
                   <th scope="col">Bloom and glare buffer<small>Per axis</small></th>
                   <th scope="col">Atmosphere<small>Wisps / jets / corona</small></th>
-                  <th scope="col">Plasma volume<small>Steps per cloud ray</small></th>
                   <th scope="col">Secondary strands<small id="quality-density-label"></small></th>
                   <th scope="col">Coronal rain<small>Brightness multiplier</small></th>
                 </tr>
@@ -353,7 +369,7 @@ try {
               <tr><th scope="row">Atmosphere</th><td>The values above are the sample limits for each side of a ray on one solar grid axis. Shorter paths can use fewer samples. Adaptive quality keeps these limits steady. A smaller render buffer can still soften fine details.</td></tr>
               <tr><th scope="row">Arches, rain and wind</th><td>Arch paths and particle trajectories use the same calculation. The renderer uses pixel size when choosing how wide to draw thin ribbons and particles.</td></tr>
               <tr><th scope="row">Solar filaments</th><td>Higher presets draw them with more pixels and finer steps, which shows more of the threads.</td></tr>
-              <tr><th scope="row">Plasma glow and volume</th><td id="quality-plasma-buffer"></td></tr>
+              <tr><th scope="row">Plasma glow</th><td id="quality-plasma-buffer"></td></tr>
               <tr><th scope="row">Exposure and motion</th><td>Exposure, warmth, eruption rate, and animation speed follow their own Appearance controls.</td></tr>
             </tbody>
           </table>
@@ -608,13 +624,12 @@ try {
           <i aria-hidden="true"></i><span id="fps">– FPS</span>
         </button>
         <button id="debug-view" type="button" title="Debug view" aria-controls="debug-panel" aria-expanded="false"></button>
-        <button id="detail-view" type="button" title="Optimization details" aria-controls="detail-panel" aria-expanded="false"></button>
         <button id="full" title="Full screen (F)"></button>
         <button id="defaults" title="Reset all settings"></button>
         <button id="hide-ui" type="button" title="Hide controls (H)" aria-keyshortcuts="H"></button>
         <button id="show-ui" type="button" title="Show controls (H or Esc)" aria-keyshortcuts="H Escape" hidden></button>
         <button id="guide" aria-controls="help" aria-expanded="false" title="Controls (?)"></button>
-        <div id="detail-panel" role="group" aria-label="Optimization details" hidden></div>
+
       </div>
     </main>
     <section id="helios-subpage" aria-labelledby="helios-page-title" hidden>
